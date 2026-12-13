@@ -1,0 +1,403 @@
+{%- liquid
+  assign mf_serving_size = product.metafields.custom.serving_size
+  assign mf_servings = product.metafields.custom.servings_per_container
+  assign mf_flavor = product.metafields.custom.flavor
+  assign mf_form = product.metafields.custom.product_form
+
+  assign has_specs = false
+  if mf_serving_size != blank or mf_servings != blank or mf_flavor != blank or mf_form != blank
+    assign has_specs = true
+  endif
+
+  assign mf_supplement_facts = product.metafields.custom.supplement_facts
+  assign mf_ingredients = product.metafields.custom.ingredients
+  assign mf_benefits = product.metafields.custom.benefits
+  assign mf_directions = product.metafields.custom.directions
+  assign mf_warnings = product.metafields.custom.warnings
+  assign mf_allergens = product.metafields.custom.allergen_info
+
+  assign has_policy_block = false
+  if section.settings.show_shipping_returns and section.settings.shipping_returns_page != blank
+    assign has_policy_block = true
+  elsif section.settings.show_shipping_returns and section.settings.shipping_returns_text != blank
+    assign has_policy_block = true
+  endif
+
+  assign has_any_content = false
+  if has_specs or mf_supplement_facts != blank or mf_ingredients != blank or mf_benefits != blank or mf_directions != blank or mf_warnings != blank or mf_allergens != blank or has_policy_block
+    assign has_any_content = true
+  endif
+
+  assign is_ar = false
+  assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+  if locale_prefix == 'ar'
+    assign is_ar = true
+  endif
+-%}
+
+{%- if has_any_content or request.design_mode -%}
+  <section
+    id="pf-product-details-{{ section.id }}"
+    class="pf-section pf-product-details color-{{ section.settings.color_scheme }}"
+    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="pf-container">
+      {%- if section.settings.heading != blank -%}
+        <div class="pf-section-header">
+          <div class="pf-section-header__text">
+            <h2 class="pf-section-header__title">{{ section.settings.heading | escape }}</h2>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if has_specs -%}
+        <dl class="pf-specs-grid">
+          {%- if mf_serving_size != blank -%}
+            <div class="pf-spec-card">
+              <dt class="pf-spec-card__label">
+                {%- if section.settings.label_serving_size != blank -%}
+                  {{ section.settings.label_serving_size | escape }}
+                {%- elsif is_ar -%}
+                  حجم الحصة
+                {%- else -%}
+                  Serving Size
+                {%- endif -%}
+              </dt>
+              <dd class="pf-spec-card__value pf-tabular-nums">{{ mf_serving_size.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+
+          {%- if mf_servings != blank -%}
+            <div class="pf-spec-card">
+              <dt class="pf-spec-card__label">
+                {%- if section.settings.label_servings != blank -%}
+                  {{ section.settings.label_servings | escape }}
+                {%- elsif is_ar -%}
+                  عدد الحصص في العبوة
+                {%- else -%}
+                  Servings Per Container
+                {%- endif -%}
+              </dt>
+              <dd class="pf-spec-card__value pf-tabular-nums">{{ mf_servings.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+
+          {%- if mf_flavor != blank -%}
+            <div class="pf-spec-card">
+              <dt class="pf-spec-card__label">
+                {%- if section.settings.label_flavor != blank -%}
+                  {{ section.settings.label_flavor | escape }}
+                {%- elsif is_ar -%}
+                  النكهة
+                {%- else -%}
+                  Flavor
+                {%- endif -%}
+              </dt>
+              <dd class="pf-spec-card__value">{{ mf_flavor.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+
+          {%- if mf_form != blank -%}
+            <div class="pf-spec-card">
+              <dt class="pf-spec-card__label">
+                {%- if section.settings.label_product_form != blank -%}
+                  {{ section.settings.label_product_form | escape }}
+                {%- elsif is_ar -%}
+                  شكل المنتج
+                {%- else -%}
+                  Product Form
+                {%- endif -%}
+              </dt>
+              <dd class="pf-spec-card__value">{{ mf_form.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if has_any_content -%}
+        <div class="pf-accordions">
+          {%- if mf_supplement_facts != blank -%}
+            <details class="pf-accordion" {% if section.settings.open_supplement_facts %}open{% endif %}>
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if section.settings.heading_supplement_facts != blank -%}
+                    {{ section.settings.heading_supplement_facts | escape }}
+                  {%- elsif is_ar -%}
+                    القيم الغذائية وحقائق المكمل
+                  {%- else -%}
+                    Supplement Facts
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content pf-supplement-facts rte pf-tabular-nums">
+                {{ mf_supplement_facts | metafield_tag }}
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if mf_ingredients != blank -%}
+            <details class="pf-accordion">
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if section.settings.heading_ingredients != blank -%}
+                    {{ section.settings.heading_ingredients | escape }}
+                  {%- elsif is_ar -%}
+                    المكونات
+                  {%- else -%}
+                    Ingredients
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte">
+                <p>{{ mf_ingredients.value | escape | newline_to_br }}</p>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if mf_benefits != blank -%}
+            <details class="pf-accordion">
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if section.settings.heading_benefits != blank -%}
+                    {{ section.settings.heading_benefits | escape }}
+                  {%- elsif is_ar -%}
+                    المميزات والفوائد
+                  {%- else -%}
+                    Product Benefits
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte">
+                {{ mf_benefits | metafield_tag }}
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if mf_directions != blank -%}
+            <details class="pf-accordion">
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if section.settings.heading_directions != blank -%}
+                    {{ section.settings.heading_directions | escape }}
+                  {%- elsif is_ar -%}
+                    طريقة الاستخدام
+                  {%- else -%}
+                    Directions for Use
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte">
+                {{ mf_directions | metafield_tag }}
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if mf_warnings != blank or mf_allergens != blank -%}
+            <details class="pf-accordion pf-accordion--warning" open>
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title pf-accordion__title--warning">
+                  {%- render 'pf-icon', name: 'info', size: 'sm' -%}
+                  {%- if section.settings.heading_warnings != blank -%}
+                    {{ section.settings.heading_warnings | escape }}
+                  {%- elsif is_ar -%}
+                    التحذيرات ومسببات الحساسية
+                  {%- else -%}
+                    Warnings & Allergens
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte">
+                {%- if mf_allergens != blank -%}
+                  <p class="pf-allergen-line">
+                    <strong>
+                      {%- if is_ar -%}معلومات الحساسية:{%- else -%}Allergen Information:{%- endif -%}
+                    </strong>
+                    {{ mf_allergens.value | escape }}
+                  </p>
+                {%- endif -%}
+                {%- if mf_warnings != blank -%}
+                  <p>{{ mf_warnings.value | escape | newline_to_br }}</p>
+                {%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+
+          {%- if has_policy_block -%}
+            <details class="pf-accordion">
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if section.settings.heading_shipping_returns != blank -%}
+                    {{ section.settings.heading_shipping_returns | escape }}
+                  {%- elsif is_ar -%}
+                    الشحن والاسترجاع
+                  {%- else -%}
+                    Shipping & Returns
+                  {%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte">
+                {%- if section.settings.shipping_returns_page != blank -%}
+                  {{ section.settings.shipping_returns_page.content }}
+                {%- else -%}
+                  {{ section.settings.shipping_returns_text }}
+                {%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+        </div>
+      {%- elsif request.design_mode -%}
+        <div class="pf-empty-editor-note">
+          {{ 'products.product.description' | t }}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PF Supplement Details",
+  "tag": "div",
+  "class": "pf-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_supplement_facts",
+      "label": "Expand Supplement Facts by default",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Quick Spec Labels (leave blank for automatic AR/EN)"
+    },
+    {
+      "type": "text",
+      "id": "label_serving_size",
+      "label": "Serving size label"
+    },
+    {
+      "type": "text",
+      "id": "label_servings",
+      "label": "Servings per container label"
+    },
+    {
+      "type": "text",
+      "id": "label_flavor",
+      "label": "Flavor label"
+    },
+    {
+      "type": "text",
+      "id": "label_product_form",
+      "label": "Product form label"
+    },
+    {
+      "type": "header",
+      "content": "Accordion Headings (leave blank for automatic AR/EN)"
+    },
+    {
+      "type": "text",
+      "id": "heading_supplement_facts",
+      "label": "Supplement Facts heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_ingredients",
+      "label": "Ingredients heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_benefits",
+      "label": "Benefits heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_directions",
+      "label": "Directions heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_warnings",
+      "label": "Warnings & Allergens heading"
+    },
+    {
+      "type": "header",
+      "content": "Shipping & Returns (Merchant-Configured Only)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_returns",
+      "label": "Show Shipping & Returns accordion",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading_shipping_returns",
+      "label": "Shipping & Returns heading"
+    },
+    {
+      "type": "page",
+      "id": "shipping_returns_page",
+      "label": "Shipping & Returns policy page"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_returns_text",
+      "label": "Shipping & Returns content (used if no page selected)"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "PF Supplement Details"
+    }
+  ]
+}
+{% endschema %}

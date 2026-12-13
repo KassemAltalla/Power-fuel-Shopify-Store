@@ -1,0 +1,328 @@
+/* ==========================================================================
+   POWER FUEL — Phase 5: Product Details & Supplement Information Styles
+   Loaded once after assets/pf-collection.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Main Product Layout, Media Gallery & Thumbnails
+   -------------------------------------------------------------------------- */
+.product__media-list .product__media-item .product-media-container {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  overflow: hidden;
+}
+
+.thumbnail-list__item .thumbnail {
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-surface);
+  overflow: hidden;
+}
+
+.thumbnail-list__item .thumbnail[aria-current='true'] {
+  border-color: var(--pf-color-ink);
+  box-shadow: 0 0 0 1px var(--pf-color-ink);
+}
+
+.product__media-toggle,
+.thumbnail-slider .slider-button {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+}
+
+/* --------------------------------------------------------------------------
+   2. Product Information & Purchase Panel
+   -------------------------------------------------------------------------- */
+.product__info-container .product__text {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-block-end: var(--pf-space-gutter-xs);
+}
+
+.product__info-container .product__title h1,
+.product__info-container .product__title .h1 {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-headline-md);
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  .product__info-container .product__title h1,
+  .product__info-container .product__title .h1 {
+    font-size: var(--pf-text-headline-lg);
+    line-height: var(--pf-lh-headline-lg);
+  }
+}
+
+.product__info-container .price--large {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.product__info-container .price--on-sale .price-item--sale {
+  color: var(--pf-color-discount);
+}
+
+.product__info-container .price--on-sale .price-item--regular {
+  color: var(--pf-color-surface-muted);
+  font-size: var(--pf-text-body-lg);
+  font-weight: 400;
+}
+
+.product__info-container .product__inventory {
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-success);
+}
+
+/* Variant Picker Pills */
+.product-form__input--pill input[type='radio'] + label {
+  min-height: var(--pf-tap-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 8px;
+  padding-inline: 16px;
+  border-radius: var(--pf-radius-default);
+  border: 1px solid var(--pf-color-outline-strong);
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  transition:
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.product-form__input--pill input[type='radio'] + label:hover {
+  border-color: var(--pf-color-ink);
+}
+
+.product-form__input--pill input[type='radio']:checked + label {
+  background-color: var(--pf-color-ink);
+  border-color: var(--pf-color-ink);
+  color: var(--pf-color-on-ink);
+}
+
+.product-form__input--pill input[type='radio'].disabled + label {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-surface-muted);
+  border-color: var(--pf-color-outline);
+}
+
+/* Quantity Selector */
+.product-form__quantity .quantity {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+.product-form__quantity .quantity__button {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+}
+
+/* Primary Add to Cart & Dynamic Checkout */
+.product-form__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.product-form__submit {
+  min-height: 48px;
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  border: 1px solid var(--pf-color-primary);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+}
+
+.product-form__submit::after {
+  box-shadow: none;
+}
+
+.product-form__submit:hover:not([disabled]) {
+  background-color: var(--pf-color-primary-hover);
+  border-color: var(--pf-color-primary-hover);
+  color: var(--pf-color-on-primary);
+}
+
+.product-form__submit[disabled] {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-surface-muted);
+  border-color: var(--pf-color-outline);
+  opacity: 1;
+}
+
+.shopify-payment-button__button--unbranded {
+  min-height: 48px;
+  border-radius: var(--pf-radius-default);
+}
+
+/* --------------------------------------------------------------------------
+   3. Supplement Quick-Specs Grid (.pf-specs-grid)
+   -------------------------------------------------------------------------- */
+.pf-product-details {
+  border-block-start: var(--pf-border-hairline);
+}
+
+.pf-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf-space-gutter-md);
+  margin: 0;
+  margin-block-end: var(--pf-space-gutter-lg);
+}
+
+@media screen and (min-width: 750px) {
+  .pf-specs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pf-spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+  padding: var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface-secondary);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+}
+
+.pf-spec-card__label {
+  font-size: var(--pf-text-label-sm);
+  font-weight: 600;
+  color: var(--pf-color-surface-muted);
+}
+
+.pf-spec-card__value {
+  margin: 0;
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-title-md);
+  color: var(--pf-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. Accessible Supplement & Product Accordions (.pf-accordions)
+   -------------------------------------------------------------------------- */
+.pf-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.pf-accordion {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  overflow: hidden;
+}
+
+.pf-accordion--warning {
+  border-color: var(--pf-color-outline-strong);
+  background-color: var(--pf-color-surface-secondary);
+}
+
+.pf-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-md);
+  min-height: 52px;
+  padding-block: 12px;
+  padding-inline: var(--pf-space-gutter-md);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+}
+
+.pf-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.pf-accordion__summary:hover {
+  background-color: var(--pf-color-surface-secondary);
+}
+
+.pf-accordion__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.pf-accordion__title--warning {
+  color: var(--pf-color-ink);
+}
+
+.pf-accordion__caret {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-accordion[open] > .pf-accordion__summary .pf-accordion__caret {
+  transform: rotate(180deg);
+}
+
+.pf-accordion__content {
+  padding-block-start: var(--pf-space-gutter-sm);
+  padding-block-end: var(--pf-space-gutter-md);
+  padding-inline: var(--pf-space-gutter-md);
+  border-block-start: var(--pf-border-hairline);
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface-secondary);
+  overflow-wrap: break-word;
+}
+
+.pf-accordion__content p:first-child {
+  margin-block-start: 0;
+}
+
+.pf-accordion__content p:last-child {
+  margin-block-end: 0;
+}
+
+.pf-allergen-line {
+  color: var(--pf-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   5. Scoped RTL Logical Property Fixes for Product Page
+   -------------------------------------------------------------------------- */
+[dir='rtl'] .product__info-wrapper {
+  padding-left: 0;
+}
+
+@media screen and (min-width: 750px) {
+  [dir='rtl'] .product__info-wrapper {
+    padding-inline-start: 4rem;
+    padding-inline-end: 0;
+  }
+}
+
+[dir='rtl'] .product-form__input--pill input[type='radio'] + label {
+  margin-right: 0;
+  margin-inline-end: 0.6rem;
+}
+
+[dir='rtl'] .thumbnail-slider .slider-button .icon-caret {
+  transform: scaleX(-1);
+}
