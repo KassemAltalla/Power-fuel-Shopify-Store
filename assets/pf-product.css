@@ -78,6 +78,10 @@
   font-weight: 400;
 }
 
+.product__info-container .price .badge {
+  margin-inline-start: var(--pf-space-gutter-sm);
+}
+
 .product__info-container .product__inventory {
   font-size: var(--pf-text-label-md);
   font-weight: 600;
@@ -166,9 +170,20 @@
   opacity: 1;
 }
 
-.shopify-payment-button__button--unbranded {
+.product-form__buttons .shopify-payment-button {
+  --color-button: var(--pf-color-ink-rgb);
+  --color-button-text: 255, 255, 255;
+}
+
+.product-form__buttons .shopify-payment-button__button--unbranded {
   min-height: 48px;
   border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-ink);
+  color: var(--pf-color-on-ink);
+}
+
+.product-form__buttons .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background-color: var(--pf-color-on-surface-secondary);
 }
 
 /* --------------------------------------------------------------------------
@@ -323,6 +338,19 @@
   margin-inline-end: 0.6rem;
 }
 
-[dir='rtl'] .thumbnail-slider .slider-button .icon-caret {
-  transform: scaleX(-1);
+/* Preserve Dawn mobile media-gallery LTR scrollLeft math in RTL */
+[dir='rtl'] .product__media-list.slider--mobile {
+  direction: ltr;
+}
+
+[dir='rtl'] .product__media-list.slider--mobile .product__media-item {
+  direction: rtl;
+}
+
+[dir='rtl'] .thumbnail-slider .slider-button--prev .icon {
+  transform: rotate(-90deg);
+}
+
+[dir='rtl'] .thumbnail-slider .slider-button--next .icon {
+  transform: rotate(90deg);
 }

@@ -451,6 +451,24 @@
   border: var(--pf-border-hairline);
   border-radius: var(--pf-radius-default);
   box-shadow: var(--pf-shadow-card-hover);
+  opacity: 1;
+}
+
+.header-wrapper .header-localization .disclosure__list-wrapper {
+  min-width: 14rem;
+  z-index: 4;
+  opacity: 1;
+  background-color: var(--pf-color-surface);
+}
+
+.header-wrapper .header-localization .disclosure__list-wrapper .disclosure__link {
+  color: var(--pf-color-ink);
+  opacity: 1;
+}
+
+[dir='rtl'] .header-wrapper .header-localization .disclosure__list-wrapper {
+  right: auto;
+  left: 0;
 }
 
 /* Predictive Search Modal & Results */
@@ -557,4 +575,20 @@
 [dir='rtl'] .footer-block__details-content,
 [dir='rtl'] .footer-block__brand-info {
   text-align: start;
+}
+
+/* RTL Newsletter Input & Submit Arrow Positioning */
+[dir='rtl'] .newsletter-form__field-wrapper .field__input {
+  padding-right: 1.5rem;
+  padding-inline-start: 1.5rem;
+  padding-inline-end: 5rem;
+}
+
+[dir='rtl'] .newsletter-form__button {
+  right: auto;
+  inset-inline-end: var(--inputs-border-width);
+}
+
+[dir='rtl'] .newsletter-form__button .icon {
+  transform: scaleX(-1);
 }

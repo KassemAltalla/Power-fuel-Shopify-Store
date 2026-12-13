@@ -209,6 +209,39 @@ body {
   transform: translateX(0);
 }
 
+/* RTL Cart Drawer Close Button & Semantic Table Header Alignment */
+[dir='rtl'] .drawer__close {
+  right: auto;
+  inset-inline-end: -10px;
+}
+
+[dir='rtl'] .cart-drawer__warnings .drawer__close {
+  right: auto;
+  inset-inline-end: 5px;
+}
+
+[dir='rtl'] .cart-drawer .cart-items thead th:first-child {
+  text-align: start;
+  width: 60%;
+}
+
+[dir='rtl'] .cart-drawer .cart-items thead th:nth-child(2) {
+  padding-left: 0;
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+[dir='rtl'] .cart-drawer .cart-items thead th.right,
+[dir='rtl'] .cart-drawer .cart-items thead th:last-child {
+  text-align: end;
+  width: auto;
+  padding-inline-end: 0;
+}
+
+[dir='rtl'] .cart-drawer .cart-item__totals.right {
+  text-align: end;
+}
+
 [dir='rtl'] .menu-drawer {
   transform: translateX(100%);
   left: auto;

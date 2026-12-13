@@ -120,7 +120,7 @@
       -%}
       <span class="badge price__badge-sale pf-tabular-nums color-{{ settings.sale_badge_color_scheme }}">
         {%- if pf_price_discount_pct > 0 -%}
-          <span class="visually-hidden">{{ 'products.product.on_sale' | t }}: </span>-{{ pf_price_discount_pct }}%
+          <span class="visually-hidden">{{ 'products.product.on_sale' | t }}: </span><span dir="ltr">-{{ pf_price_discount_pct }}%</span>
         {%- else -%}
           {{ 'products.product.on_sale' | t }}
         {%- endif -%}

@@ -5,10 +5,15 @@
   if desktop_img != blank or mobile_img != blank
     assign has_media = true
   endif
+  assign has_content = false
+  if has_media or section.settings.heading != blank or section.settings.description != blank or section.settings.primary_cta_label != blank or section.settings.secondary_cta_label != blank
+    assign has_content = true
+  endif
   assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
   assign heading_tag = section.settings.heading_tag | default: 'h1'
 -%}
 
+{%- if has_content or request.design_mode -%}
 <section
   id="pf-hero-{{ section.id }}"
   class="pf-section pf-hero color-{{ section.settings.color_scheme }}"
@@ -97,6 +102,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
