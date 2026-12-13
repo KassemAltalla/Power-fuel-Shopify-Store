@@ -1,0 +1,191 @@
+{%- liquid
+  assign desktop_img = section.settings.desktop_image
+  assign mobile_img = section.settings.mobile_image | default: desktop_img
+  assign has_media = false
+  if desktop_img != blank or mobile_img != blank
+    assign has_media = true
+  endif
+  assign has_content = false
+  if section.settings.heading != blank or section.settings.description != blank or section.settings.cta_label != blank or has_media
+    assign has_content = true
+  endif
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+
+{%- if has_content or request.design_mode -%}
+  <section
+    id="pf-promo-{{ section.id }}"
+    class="pf-section pf-promo color-{{ section.settings.color_scheme }}"
+    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-promo-overlay: {{ overlay_alpha }};"
+  >
+    <div class="pf-container">
+      <div class="pf-promo__card{% if has_media %} pf-promo__card--has-media{% endif %} pf-promo__align--{{ section.settings.content_alignment }} pf-promo__tone--{{ section.settings.text_tone }}">
+        {%- if has_media -%}
+          <div class="pf-promo__media">
+            {%- if desktop_img != blank -%}
+              {{
+                desktop_img
+                | image_url: width: 1600
+                | image_tag:
+                  class: 'pf-promo__img pf-promo__img--desktop',
+                  widths: '750, 1100, 1280, 1600',
+                  sizes: '(min-width: 1280px) 1280px, 100vw',
+                  loading: 'lazy',
+                  alt: desktop_img.alt | default: section.settings.heading | escape
+              }}
+            {%- endif -%}
+            {%- if mobile_img != blank -%}
+              {{
+                mobile_img
+                | image_url: width: 900
+                | image_tag:
+                  class: 'pf-promo__img pf-promo__img--mobile',
+                  widths: '375, 550, 750, 900',
+                  sizes: '100vw',
+                  loading: 'lazy',
+                  alt: mobile_img.alt | default: section.settings.heading | escape
+              }}
+            {%- endif -%}
+            {%- if section.settings.overlay_opacity > 0 -%}
+              <span class="pf-promo__overlay" aria-hidden="true"></span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="pf-promo__content">
+          {%- if section.settings.eyebrow_badge != blank -%}
+            <div class="pf-promo__badge">
+              {%- render 'pf-badge', label: section.settings.eyebrow_badge, variant: 'neutral' -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="pf-promo__heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <div class="pf-promo__description rte">{{ section.settings.description }}</div>
+          {%- endif -%}
+
+          {%- if section.settings.cta_label != blank -%}
+            <div class="pf-promo__actions">
+              {%- render 'pf-button',
+                label: section.settings.cta_label,
+                href: section.settings.cta_url,
+                variant: 'primary',
+                size: 'md'
+              -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PF Promotional Banner",
+  "tag": "div",
+  "class": "pf-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow_badge",
+      "label": "Eyebrow badge (optional)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Background image (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "start", "label": "Start (RTL right / LTR left)" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "End (RTL left / LTR right)" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "text_tone",
+      "label": "Text color tone",
+      "options": [
+        { "value": "dark", "label": "Dark ink (#111827)" },
+        { "value": "light", "label": "Light white (#FFFFFF, for dark images)" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "PF Promotional Banner"
+    }
+  ]
+}
+{% endschema %}

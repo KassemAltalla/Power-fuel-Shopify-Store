@@ -1,0 +1,417 @@
+/* ==========================================================================
+   POWER FUEL — Phase 4: Product Cards, Collection, Facets & Search Styles
+   Loaded once after assets/pf-homepage.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Product Card (.product-card-wrapper)
+   -------------------------------------------------------------------------- */
+.product-card-wrapper .card {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  overflow: hidden;
+  transition:
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    box-shadow var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.product-card-wrapper:hover .card {
+  border-color: var(--pf-color-outline-strong);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.product-card-wrapper .card__inner {
+  background-color: var(--pf-color-surface-secondary);
+  border-radius: var(--pf-radius-lg) var(--pf-radius-lg) 0 0;
+  overflow: hidden;
+}
+
+.product-card-wrapper .card__media .media img {
+  object-fit: contain;
+  background-color: var(--pf-color-surface);
+  border-radius: var(--pf-radius-default);
+}
+
+.product-card-wrapper .card__content {
+  padding: var(--pf-space-gutter-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.product-card-wrapper .card__information {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+}
+
+.product-card-wrapper .card__heading {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-title-md);
+  color: var(--pf-color-on-surface);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card-wrapper .card-information .caption-with-letter-spacing {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-label-sm);
+  font-weight: 600;
+  color: var(--pf-color-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-block-end: 2px;
+}
+
+/* Price & Discount Presentation */
+.product-card-wrapper .price {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+  margin-block-start: var(--pf-space-gutter-xs);
+}
+
+.product-card-wrapper .price--on-sale .price-item--sale {
+  color: var(--pf-color-discount);
+  font-weight: 700;
+}
+
+.product-card-wrapper .price--on-sale .price-item--regular {
+  color: var(--pf-color-surface-muted);
+  font-size: var(--pf-text-body-sm);
+  font-weight: 400;
+}
+
+.product-card-wrapper .price--sold-out .price-item {
+  color: var(--pf-color-surface-muted);
+}
+
+/* Genuine Rating Stars (Amber #F59E0B) */
+.product-card-wrapper .rating-star::before {
+  color: var(--pf-color-rating);
+}
+
+.product-card-wrapper .rating-count {
+  color: var(--pf-color-surface-muted);
+  font-size: var(--pf-text-body-sm);
+}
+
+/* Product Card Badges */
+.product-card-wrapper .card__badge .badge {
+  padding-block: 4px;
+  padding-inline: 10px;
+  font-size: var(--pf-text-label-sm);
+  font-weight: 600;
+  border-radius: var(--pf-radius-full);
+  border: none;
+}
+
+/* Quick Add & Variant Selection Actions */
+.product-card-wrapper .quick-add {
+  margin: 0;
+  margin-block-start: var(--pf-space-gutter-sm);
+}
+
+.product-card-wrapper .quick-add__submit {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  border: 1px solid var(--pf-color-primary);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  transition:
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.product-card-wrapper .quick-add__submit::after {
+  box-shadow: none;
+}
+
+.product-card-wrapper .quick-add__submit:hover:not([disabled]) {
+  background-color: var(--pf-color-primary-hover);
+  border-color: var(--pf-color-primary-hover);
+  color: var(--pf-color-on-primary);
+}
+
+.product-card-wrapper .quick-add__submit[disabled] {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-surface-muted);
+  border-color: var(--pf-color-outline);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Quick Add Modal Surface */
+.quick-add-modal__content {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+}
+
+.quick-add-modal__toggle {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+/* --------------------------------------------------------------------------
+   2. Collection Header (.collection-hero)
+   -------------------------------------------------------------------------- */
+.collection-hero {
+  background-color: var(--pf-color-surface-secondary);
+  border-block-end: var(--pf-border-hairline);
+  padding-block: var(--pf-space-gutter-lg);
+}
+
+.collection-hero__inner {
+  gap: var(--pf-space-gutter-lg);
+}
+
+.collection-hero__text-wrapper {
+  padding-block: var(--pf-space-gutter-sm);
+}
+
+.collection-hero__title {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-headline-md);
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  .collection-hero__title {
+    font-size: var(--pf-text-headline-lg);
+    line-height: var(--pf-lh-headline-lg);
+  }
+}
+
+.collection-hero__description {
+  margin-block-start: var(--pf-space-gutter-sm);
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface-secondary);
+  max-width: 720px;
+}
+
+.collection-hero__image-container {
+  border-radius: var(--pf-radius-lg);
+  border: var(--pf-border-hairline);
+  overflow: hidden;
+  max-height: 220px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Facets Toolbar, Filters, Sorting & Active Chips
+   -------------------------------------------------------------------------- */
+.facets-container {
+  padding-block: var(--pf-space-gutter-md);
+  border-block-end: var(--pf-border-hairline);
+  margin-block-end: var(--pf-space-gutter-lg);
+}
+
+.facets__heading,
+.facet-filters__label,
+.product-count__text {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.facets__summary,
+.mobile-facets__open {
+  min-height: var(--pf-tap-target);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-xs);
+  padding-inline: var(--pf-space-gutter-md);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  transition: border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.facets__summary:hover,
+.mobile-facets__open:hover {
+  border-color: var(--pf-color-ink);
+}
+
+.facets__display {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.facet-filters__sort {
+  min-height: var(--pf-tap-target);
+  padding-inline-start: 12px;
+  padding-inline-end: 32px;
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+}
+
+/* Active Filter Pills */
+.active-facets__button-inner {
+  min-height: 34px;
+  padding-block: 4px;
+  padding-inline: 12px;
+  border-radius: var(--pf-radius-full);
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-on-surface);
+  border: var(--pf-border-hairline);
+  box-shadow: none;
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+}
+
+.active-facets__button-inner:hover {
+  border-color: var(--pf-color-ink);
+  box-shadow: none;
+}
+
+.active-facets__button-remove {
+  color: var(--pf-color-on-surface);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+}
+
+/* Mobile Filter Drawer */
+.mobile-facets__inner {
+  background-color: var(--pf-color-surface);
+  border-inline-start: var(--pf-border-hairline);
+}
+
+.mobile-facets__header,
+.mobile-facets__footer {
+  background-color: var(--pf-color-surface);
+  border-color: var(--pf-color-outline);
+}
+
+.mobile-facets__footer .button--primary,
+.mobile-facets__footer button[type='button'] {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive Product Grid (Desktop 4 / Tablet 3 / Mobile 2)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .product-grid.grid--4-col-desktop {
+    --grid-desktop-horizontal-spacing: 16px;
+    --grid-desktop-vertical-spacing: 20px;
+  }
+
+  .product-grid.grid--4-col-desktop .grid__item {
+    width: calc(33.3333% - var(--grid-desktop-horizontal-spacing) * 2 / 3);
+    max-width: calc(33.3333% - var(--grid-desktop-horizontal-spacing) * 2 / 3);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Pagination & Empty / No-Results States
+   -------------------------------------------------------------------------- */
+.pagination__list {
+  gap: var(--pf-space-gutter-xs);
+}
+
+.pagination__item {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+  border: var(--pf-border-hairline);
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  font-family: var(--pf-font-latin);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination__item:hover {
+  border-color: var(--pf-color-ink);
+}
+
+.pagination__item--current {
+  background-color: var(--pf-color-primary);
+  border-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+}
+
+.pagination__item--current::after {
+  display: none;
+}
+
+.collection--empty,
+.template-search--empty {
+  padding: var(--pf-space-section-md) var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface-secondary);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  margin-block: var(--pf-space-gutter-lg);
+}
+
+.collection--empty .title--primary {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-sm);
+  line-height: var(--pf-lh-headline-sm);
+  color: var(--pf-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   6. Scoped RTL Logical Property Fixes for Collection, Cards & Facets
+   -------------------------------------------------------------------------- */
+[dir='rtl'] .card__badge.top.left {
+  justify-self: start;
+}
+
+[dir='rtl'] .facets__disclosure {
+  margin-right: 0;
+  margin-inline-end: 1.5rem;
+}
+
+[dir='rtl'] .facets__summary .icon-caret {
+  right: auto;
+  inset-inline-end: 10px;
+}
+
+[dir='rtl'] .active-facets__button svg {
+  margin-right: 0;
+  margin-inline-start: 6px;
+}
+
+[dir='rtl'] .mobile-facets__inner {
+  margin-left: 0;
+  margin-inline-start: auto;
+  transform: translateX(-100%);
+}
+
+[dir='rtl'] .menu-opening .mobile-facets__inner {
+  transform: translateX(0);
+}
+
+[dir='rtl'] .pagination__item--prev .icon-caret,
+[dir='rtl'] .pagination__item--next .icon-caret {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,240 @@
+{%- liquid
+  assign desktop_img = section.settings.desktop_image
+  assign mobile_img = section.settings.mobile_image | default: desktop_img
+  assign has_media = false
+  if desktop_img != blank or mobile_img != blank
+    assign has_media = true
+  endif
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+-%}
+
+<section
+  id="pf-hero-{{ section.id }}"
+  class="pf-section pf-hero color-{{ section.settings.color_scheme }}"
+  style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-hero-overlay: {{ overlay_alpha }}; --pf-hero-focal: {{ section.settings.image_focal_point }};"
+>
+  <div class="pf-container">
+    <div class="pf-hero__frame{% if has_media %} pf-hero__frame--has-media{% endif %} pf-hero__align--{{ section.settings.content_alignment }} pf-hero__pos--{{ section.settings.content_position }}">
+      {%- if has_media -%}
+        <div class="pf-hero__media">
+          {%- if desktop_img != blank -%}
+            {{
+              desktop_img
+              | image_url: width: 1920
+              | image_tag:
+                class: 'pf-hero__img pf-hero__img--desktop',
+                widths: '750, 1100, 1280, 1600, 1920',
+                sizes: '(min-width: 1280px) 1280px, 100vw',
+                loading: 'eager',
+                fetchpriority: 'high',
+                alt: desktop_img.alt | default: section.settings.heading | escape
+            }}
+          {%- endif -%}
+          {%- if mobile_img != blank -%}
+            {{
+              mobile_img
+              | image_url: width: 900
+              | image_tag:
+                class: 'pf-hero__img pf-hero__img--mobile',
+                widths: '375, 550, 750, 900',
+                sizes: '100vw',
+                loading: 'eager',
+                fetchpriority: 'high',
+                alt: mobile_img.alt | default: section.settings.heading | escape
+            }}
+          {%- endif -%}
+          {%- if section.settings.overlay_opacity > 0 -%}
+            <span class="pf-hero__overlay" aria-hidden="true"></span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="pf-hero__content{% if has_media and section.settings.overlay_opacity >= 30 %} pf-hero__content--on-dark{% endif %}">
+        {%- if section.settings.eyebrow_badge != blank -%}
+          <div class="pf-hero__badge">
+            {%- render 'pf-badge', label: section.settings.eyebrow_badge, variant: 'new' -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <{{ heading_tag }} class="pf-hero__heading">
+            {{- section.settings.heading | escape -}}
+          </{{ heading_tag }}>
+        {%- elsif request.design_mode -%}
+          <{{ heading_tag }} class="pf-hero__heading pf-hero__heading--placeholder">
+            {{- shop.name | escape -}}
+          </{{ heading_tag }}>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="pf-hero__description rte">
+            {{- section.settings.description -}}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.primary_cta_label != blank or section.settings.secondary_cta_label != blank -%}
+          <div class="pf-hero__actions">
+            {%- if section.settings.primary_cta_label != blank -%}
+              {%- render 'pf-button',
+                label: section.settings.primary_cta_label,
+                href: section.settings.primary_cta_url,
+                variant: 'primary',
+                size: 'lg'
+              -%}
+            {%- endif -%}
+            {%- if section.settings.secondary_cta_label != blank -%}
+              {%- render 'pf-button',
+                label: section.settings.secondary_cta_label,
+                href: section.settings.secondary_cta_url,
+                variant: 'outline',
+                size: 'lg'
+              -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PF Hero Banner",
+  "tag": "div",
+  "class": "pf-section-wrapper",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "image_focal_point",
+      "label": "Image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_badge",
+      "label": "Eyebrow badge (optional)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1 (primary page heading)" },
+        { "value": "h2", "label": "H2 (secondary section heading)" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary button label"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_url",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary button label (optional)"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "start", "label": "Start (RTL right / LTR left)" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "End (RTL left / LTR right)" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Vertical content position",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "PF Hero Banner"
+    }
+  ]
+}
+{% endschema %}

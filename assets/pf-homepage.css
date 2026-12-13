@@ -1,0 +1,639 @@
+/* ==========================================================================
+   POWER FUEL — Phase 3: Homepage Sections Styles
+   Namespace: .pf-* (loaded once after assets/pf-components.css)
+   ========================================================================== */
+
+.pf-section {
+  padding-block-start: var(--pf-sec-pt, 48px);
+  padding-block-end: var(--pf-sec-pb, 48px);
+}
+
+.pf-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-md);
+  margin-block-end: var(--pf-space-gutter-lg);
+}
+
+.pf-section-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+  max-width: 680px;
+}
+
+.pf-section-header__title {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-headline-md);
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  .pf-section-header__title {
+    font-size: var(--pf-text-headline-lg);
+    line-height: var(--pf-lh-headline-lg);
+  }
+}
+
+.pf-section-header__desc {
+  margin: 0;
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-grid {
+  display: grid;
+  gap: var(--pf-space-gutter-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .pf-grid {
+    gap: var(--pf-space-gutter-lg);
+  }
+}
+
+.pf-empty-editor-note {
+  padding: var(--pf-space-gutter-lg);
+  border: 1px dashed var(--pf-color-outline-strong);
+  border-radius: var(--pf-radius-lg);
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-surface-muted);
+  text-align: center;
+  font-size: var(--pf-text-body-md);
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Banner (.pf-hero)
+   -------------------------------------------------------------------------- */
+.pf-hero__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 360px;
+  padding: var(--pf-space-gutter-xl) var(--pf-space-gutter-md);
+  border-radius: var(--pf-radius-lg);
+  border: var(--pf-border-hairline);
+  background-color: var(--pf-color-surface-secondary);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-hero__frame {
+    min-height: 440px;
+    padding: var(--pf-space-section-md) var(--pf-space-section-md);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pf-hero__frame {
+    min-height: 480px;
+    padding: var(--pf-space-section-lg);
+  }
+}
+
+.pf-hero__pos--start {
+  justify-content: flex-start;
+}
+
+.pf-hero__pos--center {
+  justify-content: center;
+}
+
+.pf-hero__pos--end {
+  justify-content: flex-end;
+}
+
+.pf-hero__align--start {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.pf-hero__align--center {
+  align-items: center;
+  text-align: center;
+}
+
+.pf-hero__align--end {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.pf-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pf-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pf-hero-focal, center center);
+  display: block;
+}
+
+.pf-hero__img--desktop {
+  display: none;
+}
+
+.pf-hero__img--mobile {
+  display: block;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-hero__img--desktop {
+    display: block;
+  }
+
+  .pf-hero__img--mobile {
+    display: none;
+  }
+}
+
+.pf-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(var(--pf-color-ink-rgb), var(--pf-hero-overlay, 0));
+}
+
+.pf-hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-md);
+  max-width: 600px;
+}
+
+.pf-hero__align--center .pf-hero__content {
+  align-items: center;
+}
+
+.pf-hero__align--end .pf-hero__content {
+  align-items: flex-end;
+}
+
+.pf-hero__heading {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-display-lg-mobile);
+  font-weight: 700;
+  line-height: var(--pf-lh-display-lg-mobile);
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  .pf-hero__heading {
+    font-size: var(--pf-text-display-lg);
+    line-height: var(--pf-lh-display-lg);
+  }
+}
+
+.pf-hero__description {
+  font-size: var(--pf-text-body-lg);
+  line-height: var(--pf-lh-body-lg);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-hero__description p {
+  margin: 0;
+}
+
+.pf-hero__content--on-dark .pf-hero__heading,
+.pf-hero__content--on-dark .pf-hero__description {
+  color: var(--pf-color-on-ink);
+}
+
+.pf-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-space-gutter-sm);
+  margin-block-start: var(--pf-space-gutter-xs);
+}
+
+/* --------------------------------------------------------------------------
+   2. Category Showcase (.pf-categories)
+   -------------------------------------------------------------------------- */
+.pf-categories__grid {
+  grid-template-columns: repeat(var(--pf-cols-mobile, 2), minmax(0, 1fr));
+}
+
+@media screen and (min-width: 750px) {
+  .pf-categories__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pf-categories__grid {
+    grid-template-columns: repeat(var(--pf-cols-desktop, 4), minmax(0, 1fr));
+  }
+}
+
+.pf-category-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    box-shadow var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-category-card:hover:not(.pf-category-card--static) {
+  border-color: var(--pf-color-outline-strong);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.pf-category-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--pf-color-surface-secondary);
+  overflow: hidden;
+}
+
+.pf-category-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-category-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-placeholder-svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.4;
+}
+
+.pf-category-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+  padding: var(--pf-space-gutter-md);
+}
+
+.pf-category-card__title {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-title-md);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-category-card__desc {
+  margin: 0;
+  font-size: var(--pf-text-body-sm);
+  line-height: var(--pf-lh-body-sm);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Featured Brands (.pf-brands)
+   -------------------------------------------------------------------------- */
+.pf-brands__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 750px) {
+  .pf-brands__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pf-brands__grid {
+    grid-template-columns: repeat(var(--pf-cols-desktop, 6), minmax(0, 1fr));
+  }
+}
+
+.pf-brand-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  padding: var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  text-decoration: none;
+  color: var(--pf-color-on-surface);
+  transition:
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    box-shadow var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-brand-card:hover:not(.pf-brand-card--static) {
+  border-color: var(--pf-color-outline-strong);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.pf-brand-card__logo {
+  max-width: 100%;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pf-brand-card__name {
+  font-size: var(--pf-text-title-md);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Promotional Banner (.pf-promo)
+   -------------------------------------------------------------------------- */
+.pf-promo__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 240px;
+  padding: var(--pf-space-gutter-xl) var(--pf-space-gutter-md);
+  border-radius: var(--pf-radius-lg);
+  border: var(--pf-border-hairline);
+  background-color: var(--pf-color-surface-secondary);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-promo__card {
+    min-height: 280px;
+    padding: var(--pf-space-section-md);
+  }
+}
+
+.pf-promo__align--start {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.pf-promo__align--center {
+  align-items: center;
+  text-align: center;
+}
+
+.pf-promo__align--end {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.pf-promo__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pf-promo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-promo__img--desktop {
+  display: none;
+}
+
+.pf-promo__img--mobile {
+  display: block;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-promo__img--desktop {
+    display: block;
+  }
+
+  .pf-promo__img--mobile {
+    display: none;
+  }
+}
+
+.pf-promo__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(var(--pf-color-ink-rgb), var(--pf-promo-overlay, 0));
+}
+
+.pf-promo__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+  max-width: 600px;
+}
+
+.pf-promo__align--center .pf-promo__content {
+  align-items: center;
+}
+
+.pf-promo__align--end .pf-promo__content {
+  align-items: flex-end;
+}
+
+.pf-promo__heading {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-headline-md);
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  .pf-promo__heading {
+    font-size: var(--pf-text-headline-lg);
+    line-height: var(--pf-lh-headline-lg);
+  }
+}
+
+.pf-promo__description {
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-promo__description p {
+  margin: 0;
+}
+
+.pf-promo__tone--light .pf-promo__heading,
+.pf-promo__tone--light .pf-promo__description {
+  color: var(--pf-color-on-ink);
+}
+
+.pf-promo__actions {
+  margin-block-start: var(--pf-space-gutter-sm);
+}
+
+/* --------------------------------------------------------------------------
+   5. Benefits & Trust (.pf-benefits)
+   -------------------------------------------------------------------------- */
+.pf-benefits__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--pf-space-gutter-md);
+}
+
+.pf-benefits__list--grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-benefits__list--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pf-benefits__list--grid {
+    grid-template-columns: repeat(var(--pf-cols-desktop, 4), minmax(0, 1fr));
+    gap: var(--pf-space-gutter-lg);
+  }
+}
+
+.pf-benefits__list--horizontal {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block-end: var(--pf-space-gutter-xs);
+}
+
+.pf-benefits__list--horizontal .pf-benefits__item {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+}
+
+@media screen and (min-width: 990px) {
+  .pf-benefits__list--horizontal {
+    overflow-x: visible;
+  }
+
+  .pf-benefits__list--horizontal .pf-benefits__item {
+    flex: 1 1 0;
+  }
+}
+
+.pf-benefits__item .pf-trust-item {
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   6. Customer Reviews (.pf-reviews)
+   -------------------------------------------------------------------------- */
+.pf-reviews__grid {
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-reviews__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pf-reviews__grid {
+    grid-template-columns: repeat(var(--pf-cols-desktop, 3), minmax(0, 1fr));
+  }
+}
+
+.pf-review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-md);
+  height: 100%;
+  padding: var(--pf-space-gutter-lg);
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+}
+
+.pf-review-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-xs);
+}
+
+.pf-review-card__star {
+  color: var(--pf-color-outline-strong);
+  display: inline-flex;
+}
+
+.pf-review-card__star--filled {
+  color: var(--pf-color-rating);
+}
+
+.pf-review-card__score {
+  margin-inline-start: var(--pf-space-gutter-xs);
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-review-card__quote {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.pf-review-card__quote p {
+  margin: 0;
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-review-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+  padding-block-start: var(--pf-space-gutter-sm);
+  border-block-start: var(--pf-border-hairline);
+}
+
+.pf-review-card__author {
+  font-size: var(--pf-text-label-lg);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+}
+
+.pf-review-card__product {
+  font-size: var(--pf-text-body-sm);
+  color: var(--pf-color-on-surface-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pf-review-card__product:hover {
+  color: var(--pf-color-ink);
+}

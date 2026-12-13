@@ -1,0 +1,21 @@
+{%- doc -%}
+  Renders an accurate discount percentage label (e.g. -20%) when compare_at_price
+  exceeds price on an available product, falling back to the native sale label.
+
+  @param {product} product - The product object.
+
+  @example
+  {% render 'pf-discount-label', product: card_product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign discount_pct = 0
+  if product.available and product.compare_at_price > product.price and product.compare_at_price > 0
+    assign discount_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+-%}
+{%- if discount_pct > 0 -%}
+  <span class="visually-hidden">{{ 'products.product.on_sale' | t }}: </span>-{{ discount_pct }}%
+{%- else -%}
+  {{- 'products.product.on_sale' | t -}}
+{%- endif -%}
