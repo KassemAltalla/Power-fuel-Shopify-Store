@@ -1,0 +1,35 @@
+{%- doc -%}
+  Renders a merchant-configurable POWER FUEL trust item for reuse across sections.
+  Does not hardcode certifications, shipping claims, or payment guarantees.
+
+  @param {string} title - Merchant-configured heading text.
+  @param {string} [description] - Optional merchant-configured supporting text.
+  @param {string} [icon] - Optional native Refresh icon suffix (e.g., `checkmark`, `truck`, `padlock`, `return`).
+  @param {string} [layout] - Layout orientation: `horizontal` (default) or `vertical`.
+  @param {string} [class] - Optional extra CSS classes.
+
+  @example
+  {% render 'pf-trust-item', icon: 'checkmark', title: block.settings.title, description: block.settings.description %}
+{%- enddoc -%}
+
+{%- liquid
+  assign item_layout = layout | default: 'horizontal'
+-%}
+
+{%- if title != blank or description != blank -%}
+  <div class="pf-trust-item pf-trust-item--{{ item_layout }}{% if class != blank %} {{ class }}{% endif %}">
+    {%- if icon != blank -%}
+      <div class="pf-trust-item__icon">
+        {%- render 'pf-icon', name: icon, size: 'md' -%}
+      </div>
+    {%- endif -%}
+    <div class="pf-trust-item__content">
+      {%- if title != blank -%}
+        <p class="pf-trust-item__title">{{ title | escape }}</p>
+      {%- endif -%}
+      {%- if description != blank -%}
+        <p class="pf-trust-item__description">{{ description | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

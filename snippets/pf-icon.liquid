@@ -1,0 +1,35 @@
+{%- doc -%}
+  Renders a standardized POWER FUEL icon using native Refresh SVG assets.
+
+  @param {string} name - Icon filename suffix without `icon-` prefix or `.svg` extension (e.g., `search`, `cart`, `arrow`, `caret`, `checkmark`, `truck`).
+  @param {string} [size] - Icon size: `sm` (16px), `md` (20px, default), or `lg` (24px).
+  @param {string} [class] - Optional extra CSS classes.
+  @param {string} [label] - Accessible label. When omitted, the icon is decorative (`aria-hidden="true"`).
+  @param {boolean} [flip_rtl] - Flip icon horizontally in RTL. Automatically enabled for `arrow`.
+
+  @example
+  {% render 'pf-icon', name: 'arrow', size: 'sm' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign icon_size = size | default: 'md'
+  assign icon_asset = 'icon-' | append: name | append: '.svg'
+  assign should_flip = flip_rtl | default: false
+  if name == 'arrow'
+    assign should_flip = true
+  endif
+-%}
+
+{%- if name != blank -%}
+  <span
+    class="pf-icon pf-icon--{{ icon_size }}{% if should_flip %} pf-icon-flip{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+    {% if label != blank %}
+      role="img"
+      aria-label="{{ label | escape }}"
+    {% else %}
+      aria-hidden="true"
+    {% endif %}
+  >
+    {{- icon_asset | inline_asset_content -}}
+  </span>
+{%- endif -%}

@@ -1,0 +1,560 @@
+/* ==========================================================================
+   POWER FUEL — Phase 2: Global Components & Navigation Styles
+   Loaded after assets/pf-overrides.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Reusable Icons (.pf-icon)
+   -------------------------------------------------------------------------- */
+.pf-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  color: currentColor;
+}
+
+.pf-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pf-icon--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.pf-icon--md {
+  width: 20px;
+  height: 20px;
+}
+
+.pf-icon--lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reusable Buttons (.pf-btn)
+   -------------------------------------------------------------------------- */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pf-space-gutter-sm);
+  min-height: var(--pf-tap-target);
+  padding-block: 10px;
+  padding-inline: 20px;
+  border-radius: var(--pf-radius-default);
+  border: 1px solid transparent;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-lg);
+  font-weight: 600;
+  line-height: var(--pf-lh-label-lg);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-btn--sm {
+  min-height: 36px;
+  padding-block: 6px;
+  padding-inline: 14px;
+  font-size: var(--pf-text-label-md);
+  line-height: var(--pf-lh-label-md);
+}
+
+.pf-btn--lg {
+  min-height: 48px;
+  padding-block: 12px;
+  padding-inline: 24px;
+  font-size: var(--pf-text-title-md);
+  line-height: var(--pf-lh-title-md);
+}
+
+.pf-btn--full {
+  width: 100%;
+}
+
+.pf-btn--primary {
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  border-color: var(--pf-color-primary);
+}
+
+.pf-btn--primary:hover:not(:disabled):not(.pf-btn--disabled) {
+  background-color: var(--pf-color-primary-hover);
+  border-color: var(--pf-color-primary-hover);
+  color: var(--pf-color-on-primary);
+}
+
+.pf-btn--secondary {
+  background-color: var(--pf-color-ink);
+  color: var(--pf-color-on-ink);
+  border-color: var(--pf-color-ink);
+}
+
+.pf-btn--secondary:hover:not(:disabled):not(.pf-btn--disabled) {
+  background-color: var(--pf-color-on-surface-secondary);
+  border-color: var(--pf-color-on-surface-secondary);
+  color: var(--pf-color-on-ink);
+}
+
+.pf-btn--outline {
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  border-color: var(--pf-color-outline-strong);
+}
+
+.pf-btn--outline:hover:not(:disabled):not(.pf-btn--disabled) {
+  background-color: var(--pf-color-surface-secondary);
+  border-color: var(--pf-color-ink);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-btn--text {
+  background-color: transparent;
+  color: var(--pf-color-on-surface);
+  border-color: transparent;
+  padding-inline: var(--pf-space-gutter-sm);
+}
+
+.pf-btn--text:hover:not(:disabled):not(.pf-btn--disabled) {
+  color: var(--pf-color-on-surface-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pf-btn:disabled,
+.pf-btn--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Reusable Semantic Badges (.pf-badge)
+   -------------------------------------------------------------------------- */
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pf-space-gutter-xs);
+  padding-block: 3px;
+  padding-inline: 10px;
+  border-radius: var(--pf-radius-full);
+  border: 1px solid transparent;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-sm);
+  font-weight: 600;
+  line-height: var(--pf-lh-label-sm);
+  white-space: nowrap;
+}
+
+.pf-badge--sale {
+  background-color: var(--pf-color-discount);
+  color: var(--pf-color-on-discount);
+}
+
+.pf-badge--new {
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+}
+
+.pf-badge--bestseller {
+  background-color: var(--pf-color-primary-tint);
+  color: var(--pf-color-ink);
+  border-color: var(--pf-color-primary);
+}
+
+.pf-badge--sold-out {
+  background-color: var(--pf-color-ink);
+  color: var(--pf-color-on-ink);
+}
+
+.pf-badge--success {
+  background-color: var(--pf-color-success-tint);
+  color: var(--pf-color-success);
+  border-color: var(--pf-color-success);
+}
+
+.pf-badge--neutral {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-on-surface-secondary);
+  border-color: var(--pf-color-outline);
+}
+
+/* --------------------------------------------------------------------------
+   4. Reusable Trust Item Pattern (.pf-trust-item)
+   -------------------------------------------------------------------------- */
+.pf-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pf-space-gutter-md);
+  padding: var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+}
+
+.pf-trust-item--vertical {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.pf-trust-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-ink);
+}
+
+.pf-trust-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-xs);
+  min-width: 0;
+}
+
+.pf-trust-item__title {
+  margin: 0;
+  font-size: var(--pf-text-label-lg);
+  font-weight: 600;
+  line-height: var(--pf-lh-label-lg);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-trust-item__description {
+  margin: 0;
+  font-size: var(--pf-text-body-sm);
+  line-height: var(--pf-lh-body-sm);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Standardized Form Fields
+   -------------------------------------------------------------------------- */
+.field__input,
+.select__select,
+.text-area,
+.customer .field input {
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  border-radius: var(--pf-radius-default);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-body-md);
+}
+
+.field::after,
+.select::after,
+.customer .field::after {
+  border-radius: var(--pf-radius-default);
+  box-shadow: 0 0 0 1px var(--pf-color-outline-strong);
+}
+
+.field:hover::after,
+.select:hover::after {
+  box-shadow: 0 0 0 1px var(--pf-color-ink);
+}
+
+.field__input:focus,
+.select__select:focus,
+.text-area:focus {
+  box-shadow: 0 0 0 2px var(--pf-color-ink);
+  border-radius: var(--pf-radius-default);
+}
+
+.field__input[aria-invalid='true'] {
+  box-shadow: 0 0 0 1px var(--pf-color-discount);
+}
+
+.form__message {
+  color: var(--pf-color-discount);
+  font-size: var(--pf-text-body-sm);
+  font-weight: 600;
+}
+
+.form-status-list {
+  color: var(--pf-color-discount);
+}
+
+/* --------------------------------------------------------------------------
+   6. Announcement Bar (.utility-bar)
+   -------------------------------------------------------------------------- */
+.utility-bar {
+  border-block-start: 2px solid var(--pf-color-primary);
+  border-block-end: var(--pf-border-hairline);
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-on-surface);
+}
+
+.announcement-bar__message {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-label-md);
+  color: var(--pf-color-on-surface);
+  padding-block: 8px;
+}
+
+.announcement-bar__link {
+  color: var(--pf-color-on-surface);
+}
+
+.announcement-bar__link:hover {
+  color: var(--pf-color-on-surface-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Header & Navigation (.header-wrapper, .header, .menu-drawer)
+   -------------------------------------------------------------------------- */
+.header-wrapper {
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  border-block-end: var(--pf-border-hairline);
+  box-shadow: none;
+}
+
+.header {
+  padding-inline: var(--pf-space-page-margin-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .header {
+    padding-inline: var(--pf-space-page-margin);
+  }
+}
+
+/* Clean athletic text wordmark when no logo image is uploaded */
+.header__heading-link .h2 {
+  font-family: var(--pf-font-latin);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pf-color-ink);
+  line-height: 1.2;
+}
+
+.header__menu-item {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-lg);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-radius: var(--pf-radius-sm);
+  transition:
+    color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.header__menu-item:hover,
+.header__menu-item:focus-visible {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-ink);
+}
+
+.header__active-menu-item {
+  color: var(--pf-color-ink);
+  text-decoration-color: var(--pf-color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Dropdown & Mega Menu Surfaces */
+.header__submenu {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card-hover);
+  padding-block: var(--pf-space-gutter-sm);
+}
+
+.mega-menu__content {
+  background-color: var(--pf-color-surface);
+  border-block-start: var(--pf-border-hairline);
+  border-block-end: var(--pf-border-hairline);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.mega-menu__link {
+  color: var(--pf-color-on-surface-secondary);
+  font-size: var(--pf-text-body-md);
+}
+
+.mega-menu__link--level-2 {
+  color: var(--pf-color-on-surface);
+  font-weight: 600;
+}
+
+.mega-menu__link:hover,
+.mega-menu__link--active {
+  color: var(--pf-color-ink);
+}
+
+/* Header Action Icons & 44px Touch Targets */
+.header__icon,
+.header__icon--cart,
+.header__icon--menu,
+.header__icon--search {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+  color: var(--pf-color-ink);
+  border-radius: var(--pf-radius-default);
+  transition: background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.header__icon:hover {
+  background-color: var(--pf-color-surface-secondary);
+}
+
+/* High-visibility Lime Cart Count Bubble */
+.cart-count-bubble {
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  font-family: var(--pf-font-latin);
+  font-weight: 700;
+  font-size: var(--pf-text-label-sm);
+  border: 1px solid var(--pf-color-surface);
+}
+
+/* Header Language Selector */
+.header-localization .disclosure__button {
+  min-height: var(--pf-tap-target);
+  padding-inline: 10px;
+  border-radius: var(--pf-radius-default);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+}
+
+.header-localization .disclosure__button:hover {
+  background-color: var(--pf-color-surface-secondary);
+}
+
+.disclosure__list-wrapper {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-default);
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+/* Predictive Search Modal & Results */
+.search-modal {
+  background-color: var(--pf-color-surface);
+  border-block-end: var(--pf-border-hairline);
+}
+
+.predictive-search {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: 0 0 var(--pf-radius-lg) var(--pf-radius-lg);
+}
+
+/* Mobile Navigation Drawer */
+.menu-drawer {
+  background-color: var(--pf-color-surface);
+  border-inline-end: var(--pf-border-hairline);
+}
+
+.menu-drawer__menu-item {
+  min-height: var(--pf-tap-target);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-body-lg);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+}
+
+.menu-drawer__utility-links {
+  background-color: var(--pf-color-surface-secondary);
+  border-block-start: var(--pf-border-hairline);
+}
+
+/* Scoped RTL Header & Drawer Alignment Fixes */
+[dir='rtl'] header-drawer {
+  margin-left: 0;
+  margin-inline-start: -1.2rem;
+}
+
+[dir='rtl'] summary.list-menu__item {
+  padding-right: 12px;
+  padding-inline-end: 2.7rem;
+}
+
+[dir='rtl'] .menu-drawer__menu-item .icon-arrow {
+  right: auto;
+  inset-inline-end: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer & Newsletter (.footer, .newsletter)
+   -------------------------------------------------------------------------- */
+.footer {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-on-surface);
+  border-block-start: var(--pf-border-hairline);
+}
+
+.footer-block__heading {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-title-md);
+  color: var(--pf-color-on-surface);
+  margin-block-end: var(--pf-space-gutter-md);
+}
+
+.footer-block__details-content .list-menu__item--link,
+.footer__copyright a,
+.policies a {
+  color: var(--pf-color-on-surface-secondary);
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+  transition: color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.footer-block__details-content .list-menu__item--link:hover,
+.footer__copyright a:hover,
+.policies a:hover {
+  color: var(--pf-color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer__content-bottom {
+  border-block-start: var(--pf-border-hairline);
+  padding-block-start: var(--pf-space-gutter-lg);
+}
+
+.footer__copyright,
+.copyright__content {
+  font-size: var(--pf-text-body-sm);
+  color: var(--pf-color-surface-muted);
+}
+
+.footer .newsletter-form__field-wrapper .field__input {
+  background-color: var(--pf-color-surface);
+}
+
+.newsletter__wrapper {
+  border-block-start: var(--pf-border-hairline);
+}
+
+[dir='rtl'] .footer-block__details-content,
+[dir='rtl'] .footer-block__brand-info {
+  text-align: start;
+}

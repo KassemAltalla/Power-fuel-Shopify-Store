@@ -1,0 +1,231 @@
+/* ==========================================================================
+   POWER FUEL — Scoped Refresh 16.2.0 Overrides & RTL/LTR Foundation
+   Loaded immediately after assets/base.css and assets/pf-tokens.css
+   ========================================================================== */
+
+:root {
+  --font-body-family: var(--pf-font-arabic);
+  --font-heading-family: var(--pf-font-arabic);
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+  --font-heading-weight: 700;
+  --page-width: var(--pf-container-max);
+  --duration-short: var(--pf-motion-state-duration);
+  --duration-default: var(--pf-motion-surface-duration);
+  --focused-base-outline: var(--pf-focus-ring);
+  --focused-base-outline-offset: var(--pf-focus-offset);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--pf-font-arabic);
+  color: var(--pf-color-on-surface);
+  background-color: var(--pf-color-surface);
+  letter-spacing: 0;
+}
+
+/* Preserve cursive glyph joining in Arabic RTL */
+[dir='rtl'] body,
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] h5,
+[dir='rtl'] .h0,
+[dir='rtl'] .h1,
+[dir='rtl'] .h2,
+[dir='rtl'] .h3,
+[dir='rtl'] .h4,
+[dir='rtl'] .h5,
+[dir='rtl'] .button,
+[dir='rtl'] .customer button,
+[dir='rtl'] .shopify-challenge__button {
+  letter-spacing: 0;
+}
+
+/* Responsive 1280px Container Alignment */
+.page-width {
+  max-width: var(--pf-container-max);
+  padding-inline: var(--pf-space-page-margin-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .page-width {
+    padding-inline: var(--pf-space-page-margin);
+  }
+}
+
+/* Tabular Numerals for Prices, Quantities, Counts & Ratings */
+.price,
+.price-item,
+.totals__total-value,
+.cart-item__totals,
+.quantity__input,
+.cart-count-bubble,
+.rating-text,
+.rating-count,
+.product__sku {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.product__sku {
+  font-family: var(--pf-font-latin);
+  font-weight: 600;
+}
+
+/* Primary Action Buttons & Motion */
+.button,
+.shopify-challenge__button,
+.customer button {
+  border-radius: var(--pf-radius-default);
+  transition:
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    box-shadow var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+  min-height: var(--pf-tap-target);
+  font-weight: 600;
+}
+
+.button:not(.button--secondary):not([disabled]):hover,
+.button:not(.button--secondary):not([disabled]):focus-visible {
+  background-color: var(--pf-color-primary-hover);
+  color: var(--pf-color-on-primary);
+}
+
+/* Crisp Focus-Visible States (WCAG 2.2 AA) */
+*:focus-visible {
+  outline: var(--pf-focus-ring);
+  outline-offset: var(--pf-focus-offset);
+}
+
+/* Cards & Inputs Base Polish */
+.card,
+.product-card-wrapper .card,
+.collection-card-wrapper .card {
+  border-radius: var(--pf-radius-lg);
+  transition:
+    box-shadow var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.product-card-wrapper:hover .card {
+  box-shadow: var(--pf-shadow-card-hover);
+}
+
+.field__input,
+.select__select,
+.customer .field input {
+  border-radius: var(--pf-radius-default);
+  min-height: var(--pf-tap-target);
+}
+
+/* Badges: Pill Shape */
+.badge {
+  border-radius: var(--pf-radius-full);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Scoped RTL Logical Property Fixes for Refresh 16.2.0
+   ========================================================================== */
+
+[dir='rtl'] .card__information,
+[dir='rtl'] .card-information,
+[dir='rtl'] .product__info-wrapper {
+  text-align: start;
+}
+
+[dir='rtl'] .price--on-sale .price-item--regular {
+  margin-right: 0;
+  margin-inline-end: 0.8rem;
+}
+
+[dir='rtl'] .icon-arrow {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .link .icon-arrow {
+  margin-left: 0;
+  margin-inline-start: 0.4rem;
+}
+
+[dir='rtl'] .header__icons {
+  justify-self: end;
+}
+
+[dir='rtl'] .header__menu-item .icon-caret {
+  right: auto;
+  inset-inline-end: 0.8rem;
+}
+
+[dir='rtl'] .header__submenu .icon-caret {
+  right: auto;
+  inset-inline-end: 2rem;
+}
+
+[dir='rtl'] .disclosure__button .icon-caret {
+  right: auto;
+  inset-inline-end: 1.5rem;
+}
+
+[dir='rtl'] .disclosure__list-wrapper {
+  right: auto;
+  inset-inline-end: 0;
+}
+
+[dir='rtl'] .select .icon-caret,
+[dir='rtl'] .customer select + svg {
+  right: auto;
+  inset-inline-end: 1.5rem;
+}
+
+[dir='rtl'] .field__label,
+[dir='rtl'] .customer .field label {
+  left: auto;
+  inset-inline-start: calc(var(--inputs-border-width) + 2rem);
+}
+
+[dir='rtl'] .field__input,
+[dir='rtl'] .select__select {
+  text-align: start;
+}
+
+[dir='rtl'] .cart-count-bubble {
+  left: auto;
+  inset-inline-start: 2.2rem;
+}
+
+[dir='rtl'] .drawer__inner {
+  transform: translateX(-100%);
+}
+
+[dir='rtl'] .drawer.active .drawer__inner {
+  transform: translateX(0);
+}
+
+[dir='rtl'] .menu-drawer {
+  transform: translateX(100%);
+  left: auto;
+  inset-inline-start: 0;
+}
+
+[dir='rtl'] .js details[open].menu-opening > .menu-drawer {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

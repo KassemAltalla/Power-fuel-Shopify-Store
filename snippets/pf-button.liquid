@@ -1,0 +1,58 @@
+{%- doc -%}
+  Renders a standardized POWER FUEL button or link.
+
+  @param {string} label - Visible button text (from locale key or merchant setting).
+  @param {string} [variant] - Button style: `primary` (default), `secondary`, `outline`, or `text`.
+  @param {string} [size] - Button size: `sm`, `md` (default), or `lg`.
+  @param {string} [href] - Optional URL. Renders an `<a>` when provided, otherwise `<button>`.
+  @param {string} [type] - Button `type` attribute when rendering `<button>`. Defaults to `button`.
+  @param {string} [icon] - Optional `pf-icon` name rendered after the label.
+  @param {boolean} [full_width] - Makes the button span 100% width.
+  @param {boolean} [disabled] - Disables the button or link.
+  @param {string} [class] - Optional extra CSS classes.
+  @param {string} [aria_label] - Optional accessible label override.
+
+  @example
+  {% render 'pf-button', label: 'general.continue_shopping' | t, href: routes.all_products_collection_url, variant: 'primary' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign btn_variant = variant | default: 'primary'
+  assign btn_size = size | default: 'md'
+  assign btn_type = type | default: 'button'
+  assign btn_classes = 'pf-btn pf-btn--' | append: btn_variant | append: ' pf-btn--' | append: btn_size
+  if full_width
+    assign btn_classes = btn_classes | append: ' pf-btn--full'
+  endif
+  if class != blank
+    assign btn_classes = btn_classes | append: ' ' | append: class
+  endif
+-%}
+
+{%- if label != blank -%}
+  {%- if href != blank -%}
+    <a
+      {% unless disabled %}href="{{ href }}"{% endunless %}
+      class="{{ btn_classes }}{% if disabled %} pf-btn--disabled{% endif %}"
+      {% if disabled %}role="link" aria-disabled="true"{% endif %}
+      {% if aria_label != blank %}aria-label="{{ aria_label | escape }}"{% endif %}
+    >
+      <span class="pf-btn__label">{{ label | escape }}</span>
+      {%- if icon != blank -%}
+        {%- render 'pf-icon', name: icon, size: 'sm' -%}
+      {%- endif -%}
+    </a>
+  {%- else -%}
+    <button
+      type="{{ btn_type }}"
+      class="{{ btn_classes }}"
+      {% if disabled %}disabled{% endif %}
+      {% if aria_label != blank %}aria-label="{{ aria_label | escape }}"{% endif %}
+    >
+      <span class="pf-btn__label">{{ label | escape }}</span>
+      {%- if icon != blank -%}
+        {%- render 'pf-icon', name: icon, size: 'sm' -%}
+      {%- endif -%}
+    </button>
+  {%- endif -%}
+{%- endif -%}

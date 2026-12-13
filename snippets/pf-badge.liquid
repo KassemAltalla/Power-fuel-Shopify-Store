@@ -1,0 +1,20 @@
+{%- doc -%}
+  Renders a semantic POWER FUEL badge pill.
+
+  @param {string} label - Visible badge text (should be passed from a locale key or merchant setting).
+  @param {string} [variant] - Semantic variant: `sale`, `new`, `bestseller`, `sold-out`, `success`, or `neutral` (default).
+  @param {string} [class] - Optional extra CSS classes.
+
+  @example
+  {% render 'pf-badge', label: 'products.product.on_sale' | t, variant: 'sale' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign badge_variant = variant | default: 'neutral'
+-%}
+
+{%- if label != blank -%}
+  <span class="pf-badge pf-badge--{{ badge_variant }} pf-tabular-nums{% if class != blank %} {{ class }}{% endif %}">
+    {{- label | escape -}}
+  </span>
+{%- endif -%}

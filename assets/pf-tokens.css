@@ -1,0 +1,167 @@
+/* ==========================================================================
+   POWER FUEL — Design System Tokens
+   Source: power_fuel_design_system.md
+   Target: Shopify Refresh 16.2.0 (Arabic-first RTL + English LTR)
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --pf-color-primary: #a3e635;
+  --pf-color-primary-rgb: 163, 230, 53;
+  --pf-color-on-primary: #111827;
+  --pf-color-primary-hover: #98da27;
+  --pf-color-primary-tint: #f9ffe7;
+
+  --pf-color-surface: #ffffff;
+  --pf-color-surface-rgb: 255, 255, 255;
+  --pf-color-on-surface: #111827;
+  --pf-color-surface-secondary: #f5f6f8;
+  --pf-color-surface-secondary-rgb: 245, 246, 248;
+  --pf-color-on-surface-secondary: #4b5563;
+  --pf-color-surface-muted: #6b7280;
+
+  --pf-color-outline: #e5e7eb;
+  --pf-color-outline-strong: #d1d5db;
+
+  --pf-color-success: #15803d;
+  --pf-color-on-success: #ffffff;
+  --pf-color-success-tint: #f0fdf4;
+
+  --pf-color-discount: #dc2626;
+  --pf-color-on-discount: #ffffff;
+  --pf-color-discount-tint: #fef2f2;
+
+  --pf-color-rating: #f59e0b;
+  --pf-color-on-rating: #111827;
+
+  --pf-color-ink: #111827;
+  --pf-color-ink-rgb: 17, 24, 39;
+  --pf-color-on-ink: #ffffff;
+
+  /* Typography Families */
+  --pf-font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pf-font-latin: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pf-font-sans: var(--pf-font-arabic);
+
+  /* Typography Scale */
+  --pf-text-display-lg: 40px;
+  --pf-lh-display-lg: 48px;
+  --pf-ls-display-lg: -0.5px;
+
+  --pf-text-display-lg-mobile: 28px;
+  --pf-lh-display-lg-mobile: 36px;
+  --pf-ls-display-lg-mobile: -0.25px;
+
+  --pf-text-headline-lg: 30px;
+  --pf-lh-headline-lg: 38px;
+  --pf-ls-headline-lg: -0.25px;
+
+  --pf-text-headline-md: 24px;
+  --pf-lh-headline-md: 32px;
+
+  --pf-text-headline-sm: 20px;
+  --pf-lh-headline-sm: 28px;
+
+  --pf-text-title-lg: 18px;
+  --pf-lh-title-lg: 26px;
+
+  --pf-text-title-md: 16px;
+  --pf-lh-title-md: 24px;
+
+  --pf-text-body-lg: 16px;
+  --pf-lh-body-lg: 24px;
+
+  --pf-text-body-md: 14px;
+  --pf-lh-body-md: 22px;
+
+  --pf-text-body-sm: 12px;
+  --pf-lh-body-sm: 18px;
+
+  --pf-text-label-lg: 15px;
+  --pf-lh-label-lg: 20px;
+
+  --pf-text-label-md: 13px;
+  --pf-lh-label-md: 18px;
+
+  --pf-text-label-sm: 11px;
+  --pf-lh-label-sm: 16px;
+
+  --pf-text-mono-md: 14px;
+  --pf-lh-mono-md: 20px;
+
+  /* 8px Spacing Scale */
+  --pf-space-gutter-xs: 4px;
+  --pf-space-gutter-sm: 8px;
+  --pf-space-gutter-md: 16px;
+  --pf-space-gutter-lg: 24px;
+  --pf-space-gutter-xl: 32px;
+  --pf-space-section-sm: 32px;
+  --pf-space-section-md: 48px;
+  --pf-space-section-lg: 64px;
+  --pf-space-page-margin: 24px;
+  --pf-space-page-margin-mobile: 16px;
+
+  /* Layout */
+  --pf-container-max: 1280px;
+  --pf-tap-target: 44px;
+
+  /* Shapes / Radii */
+  --pf-radius-sm: 6px;
+  --pf-radius-default: 8px;
+  --pf-radius-md: 10px;
+  --pf-radius-lg: 12px;
+  --pf-radius-full: 9999px;
+
+  /* Borders & Elevation */
+  --pf-border-hairline: 1px solid var(--pf-color-outline);
+  --pf-border-strong: 1px solid var(--pf-color-outline-strong);
+  --pf-shadow-card-hover: 0 2px 8px rgba(var(--pf-color-ink-rgb), 0.06);
+
+  /* Motion */
+  --pf-motion-state-duration: 150ms;
+  --pf-motion-state-easing: ease-out;
+  --pf-motion-surface-duration: 200ms;
+  --pf-motion-surface-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus */
+  --pf-focus-ring: 2px solid var(--pf-color-ink);
+  --pf-focus-offset: 2px;
+}
+
+/* Reusable Utility Classes */
+.pf-container {
+  width: 100%;
+  max-width: var(--pf-container-max);
+  margin-inline: auto;
+  padding-inline: var(--pf-space-page-margin-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .pf-container {
+    padding-inline: var(--pf-space-page-margin);
+  }
+}
+
+.pf-tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.pf-mono {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-mono-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-mono-md);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.pf-latin {
+  font-family: var(--pf-font-latin);
+  unicode-bidi: isolate;
+}
+
+[dir='rtl'] .pf-icon-flip {
+  transform: scaleX(-1);
+}
