@@ -113,6 +113,58 @@
     },
     "pf-featured-brands": {
       "type": "pf-featured-brands",
+      "blocks": {
+        "brand_QCFpRr": {
+          "type": "brand",
+          "settings": {
+            "name": "1",
+            "url": ""
+          }
+        },
+        "brand_PNmeXa": {
+          "type": "brand",
+          "settings": {
+            "name": "2",
+            "url": ""
+          }
+        },
+        "brand_Abbkwm": {
+          "type": "brand",
+          "settings": {
+            "name": "3",
+            "url": ""
+          }
+        },
+        "brand_tK7zyp": {
+          "type": "brand",
+          "settings": {
+            "name": "4",
+            "url": ""
+          }
+        },
+        "brand_PgV8ft": {
+          "type": "brand",
+          "settings": {
+            "name": "5",
+            "url": ""
+          }
+        },
+        "brand_HnAWR7": {
+          "type": "brand",
+          "settings": {
+            "name": "6",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_QCFpRr",
+        "brand_PNmeXa",
+        "brand_Abbkwm",
+        "brand_tK7zyp",
+        "brand_PgV8ft",
+        "brand_HnAWR7"
+      ],
       "settings": {
         "heading": "",
         "description": "",
