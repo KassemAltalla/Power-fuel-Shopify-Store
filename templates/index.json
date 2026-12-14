@@ -14,14 +14,14 @@
       "settings": {
         "image_focal_point": "center center",
         "overlay_opacity": 0,
-        "eyebrow_badge": "",
-        "heading": "",
+        "eyebrow_badge": "Sports Nutrition & Fitness Essentials",
+        "heading": "Fuel Your Performance. Own Your Progress.",
         "heading_tag": "h1",
-        "description": "",
-        "primary_cta_label": "",
-        "primary_cta_url": "",
-        "secondary_cta_label": "",
-        "secondary_cta_url": "",
+        "description": "<p>Discover sports nutrition, performance supplements, and fitness essentials selected to support your training routine and active lifestyle. Find the products that fit your goals and make every session count.</p>",
+        "primary_cta_label": "Shop Supplements",
+        "primary_cta_url": "shopify://collections/all",
+        "secondary_cta_label": "Explore Fitness Essentials",
+        "secondary_cta_url": "shopify://collections/recovery-mobility",
         "content_alignment": "start",
         "content_position": "center",
         "color_scheme": "scheme-2",
@@ -36,32 +36,32 @@
           "type": "category",
           "settings": {
             "collection": "creatine-amino-acids",
-            "custom_title": "",
-            "description": ""
+            "custom_title": "Creatine & Performance",
+            "description": "Explore creatine, amino acids, and performance-focused supplements for your training and fitness goals."
           }
         },
         "category_BK4eb3": {
           "type": "category",
           "settings": {
             "collection": "energy-hydration",
-            "custom_title": "",
-            "description": ""
+            "custom_title": "Pre-Workout & Energy",
+            "description": "Discover pre-workout and hydration products designed to complement your pre-training routine and demanding sessions."
           }
         },
         "category_7eEJ9R": {
           "type": "category",
           "settings": {
             "collection": "protein",
-            "custom_title": "",
-            "description": ""
+            "custom_title": "Protein & Recovery",
+            "description": "Explore protein supplements and daily nutrition essentials designed to complement your training routine."
           }
         },
         "category_AYjXPc": {
           "type": "category",
           "settings": {
             "collection": "recovery-mobility",
-            "custom_title": "",
-            "description": ""
+            "custom_title": "Recovery & Fitness Essentials",
+            "description": "Discover practical recovery tools, mobility gear, and training essentials for your active lifestyle."
           }
         }
       },
@@ -72,10 +72,10 @@
         "category_AYjXPc"
       ],
       "settings": {
-        "heading": "",
-        "description": "",
-        "view_all_label": "",
-        "view_all_url": "",
+        "heading": "Shop by Category",
+        "description": "Browse sports nutrition and training essentials organized around your workout routine and fitness goals.",
+        "view_all_label": "Shop All Products",
+        "view_all_url": "shopify://collections/all",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
@@ -88,15 +88,15 @@
       "settings": {
         "collection": "all",
         "products_to_show": 4,
-        "title": "Featured products",
+        "title": "Popular Picks for Your Training",
         "heading_size": "h2",
-        "description": "",
+        "description": "<p>Explore a selection of sports nutrition, workout nutrition, and fitness essentials to complement your training routine, nutrition plan, and active lifestyle.</p>",
         "show_description": false,
         "description_style": "body",
         "columns_desktop": 4,
         "enable_desktop_slider": false,
         "full_width": false,
-        "show_view_all": false,
+        "show_view_all": true,
         "view_all_style": "solid",
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
@@ -117,42 +117,42 @@
         "brand_QCFpRr": {
           "type": "brand",
           "settings": {
-            "name": "1",
+            "name": "",
             "url": ""
           }
         },
         "brand_PNmeXa": {
           "type": "brand",
           "settings": {
-            "name": "2",
+            "name": "",
             "url": ""
           }
         },
         "brand_Abbkwm": {
           "type": "brand",
           "settings": {
-            "name": "3",
+            "name": "",
             "url": ""
           }
         },
         "brand_tK7zyp": {
           "type": "brand",
           "settings": {
-            "name": "4",
+            "name": "",
             "url": ""
           }
         },
         "brand_PgV8ft": {
           "type": "brand",
           "settings": {
-            "name": "5",
+            "name": "",
             "url": ""
           }
         },
         "brand_HnAWR7": {
           "type": "brand",
           "settings": {
-            "name": "6",
+            "name": "",
             "url": ""
           }
         }
@@ -166,8 +166,8 @@
         "brand_HnAWR7"
       ],
       "settings": {
-        "heading": "",
-        "description": "",
+        "heading": "Shop Your Favorite Brands",
+        "description": "Explore sports nutrition and fitness products from the brands available at POWER FUEL.",
         "columns_desktop": 6,
         "hide_when_empty": true,
         "color_scheme": "scheme-2",
@@ -178,11 +178,11 @@
     "pf-promo-banner": {
       "type": "pf-promo-banner",
       "settings": {
-        "eyebrow_badge": "",
-        "heading": "Bannar",
-        "description": "",
-        "cta_label": "Button ",
-        "cta_url": "",
+        "eyebrow_badge": "Training Support",
+        "heading": "Make Every Workout Count",
+        "description": "<p>Build your training routine with the workout nutrition and fitness essentials that match your goals. Explore our collection and find what works for you.</p>",
+        "cta_label": "Explore the Collection",
+        "cta_url": "shopify://collections/all",
         "overlay_opacity": 0,
         "content_alignment": "start",
         "text_tone": "dark",
@@ -197,33 +197,33 @@
         "benefit_pgnQXd": {
           "type": "benefit",
           "settings": {
-            "icon": "checkmark",
-            "title": "1",
-            "description": ""
+            "icon": "box",
+            "title": "A Focused Product Selection",
+            "description": "Explore sports nutrition, supplements, and fitness essentials in one convenient destination."
           }
         },
         "benefit_xGbjQA": {
           "type": "benefit",
           "settings": {
-            "icon": "checkmark",
-            "title": "2",
-            "description": ""
+            "icon": "star",
+            "title": "Find What Fits Your Goals",
+            "description": "Browse products by category to discover options that complement your individual training and nutrition preferences."
           }
         },
         "benefit_XAPr7w": {
           "type": "benefit",
           "settings": {
             "icon": "checkmark",
-            "title": "3",
-            "description": ""
+            "title": "A Convenient Shopping Experience",
+            "description": "Enjoy a straightforward shopping experience designed to make discovering and ordering your essentials easier."
           }
         },
         "benefit_BJeN3y": {
           "type": "benefit",
           "settings": {
-            "icon": "checkmark",
-            "title": "4",
-            "description": ""
+            "icon": "info",
+            "title": "Support When You Need It",
+            "description": "Have a question about your order or a product? Get in touch with our team for assistance."
           }
         }
       },
@@ -234,8 +234,8 @@
         "benefit_BJeN3y"
       ],
       "settings": {
-        "heading": "",
-        "description": "",
+        "heading": "Your Training Essentials, All in One Place",
+        "description": "A focused sports nutrition and fitness store built around clarity, selection, and everyday convenience.",
         "layout": "grid",
         "item_layout": "horizontal",
         "columns_desktop": 4,
@@ -251,8 +251,8 @@
         "review_FbpL4V": {
           "type": "review",
           "settings": {
-            "customer_name": "Hossam",
-            "review_text": "jjjjjjjjjjjjjjjjj",
+            "customer_name": "",
+            "review_text": "",
             "rating": 0,
             "product": ""
           }
@@ -260,8 +260,8 @@
         "review_3Cg4ti": {
           "type": "review",
           "settings": {
-            "customer_name": "Ali",
-            "review_text": "aaaaaaaaaaaaaa",
+            "customer_name": "",
+            "review_text": "",
             "rating": 0,
             "product": ""
           }
@@ -269,8 +269,8 @@
         "review_7F7Ldf": {
           "type": "review",
           "settings": {
-            "customer_name": "Ahmad",
-            "review_text": "qqqqqqqqq",
+            "customer_name": "",
+            "review_text": "",
             "rating": 0,
             "product": ""
           }
@@ -282,8 +282,8 @@
         "review_7F7Ldf"
       ],
       "settings": {
-        "heading": "",
-        "description": "",
+        "heading": "What Customers Say",
+        "description": "Real experiences from customers who shop with POWER FUEL.",
         "columns_desktop": 3,
         "color_scheme": "scheme-2",
         "padding_top": 48,
