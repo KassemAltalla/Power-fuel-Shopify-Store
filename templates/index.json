@@ -247,6 +247,40 @@
     },
     "pf-reviews": {
       "type": "pf-reviews",
+      "blocks": {
+        "review_FbpL4V": {
+          "type": "review",
+          "settings": {
+            "customer_name": "Hossam",
+            "review_text": "jjjjjjjjjjjjjjjjj",
+            "rating": 0,
+            "product": ""
+          }
+        },
+        "review_3Cg4ti": {
+          "type": "review",
+          "settings": {
+            "customer_name": "Ali",
+            "review_text": "aaaaaaaaaaaaaa",
+            "rating": 0,
+            "product": ""
+          }
+        },
+        "review_7F7Ldf": {
+          "type": "review",
+          "settings": {
+            "customer_name": "Ahmad",
+            "review_text": "qqqqqqqqq",
+            "rating": 0,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_FbpL4V",
+        "review_3Cg4ti",
+        "review_7F7Ldf"
+      ],
       "settings": {
         "heading": "",
         "description": "",
