@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "pf-hero-banner": {
@@ -22,6 +31,46 @@
     },
     "pf-category-showcase": {
       "type": "pf-category-showcase",
+      "blocks": {
+        "category_gcEfcw": {
+          "type": "category",
+          "settings": {
+            "collection": "creatine-amino-acids",
+            "custom_title": "",
+            "description": ""
+          }
+        },
+        "category_BK4eb3": {
+          "type": "category",
+          "settings": {
+            "collection": "energy-hydration",
+            "custom_title": "",
+            "description": ""
+          }
+        },
+        "category_7eEJ9R": {
+          "type": "category",
+          "settings": {
+            "collection": "protein",
+            "custom_title": "",
+            "description": ""
+          }
+        },
+        "category_AYjXPc": {
+          "type": "category",
+          "settings": {
+            "collection": "recovery-mobility",
+            "custom_title": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_gcEfcw",
+        "category_BK4eb3",
+        "category_7eEJ9R",
+        "category_AYjXPc"
+      ],
       "settings": {
         "heading": "",
         "description": "",
@@ -37,18 +86,18 @@
     "featured-collection-0": {
       "type": "featured-collection",
       "settings": {
+        "collection": "all",
+        "products_to_show": 4,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 4,
         "columns_desktop": 4,
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": false,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
         "image_shape": "default",
