@@ -179,9 +179,9 @@
       "type": "pf-promo-banner",
       "settings": {
         "eyebrow_badge": "",
-        "heading": "",
+        "heading": "Bannar",
         "description": "",
-        "cta_label": "",
+        "cta_label": "Button ",
         "cta_url": "",
         "overlay_opacity": 0,
         "content_alignment": "start",
@@ -193,6 +193,46 @@
     },
     "pf-benefits-trust": {
       "type": "pf-benefits-trust",
+      "blocks": {
+        "benefit_pgnQXd": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "1",
+            "description": ""
+          }
+        },
+        "benefit_xGbjQA": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "2",
+            "description": ""
+          }
+        },
+        "benefit_XAPr7w": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "3",
+            "description": ""
+          }
+        },
+        "benefit_BJeN3y": {
+          "type": "benefit",
+          "settings": {
+            "icon": "checkmark",
+            "title": "4",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "benefit_pgnQXd",
+        "benefit_xGbjQA",
+        "benefit_XAPr7w",
+        "benefit_BJeN3y"
+      ],
       "settings": {
         "heading": "",
         "description": "",
