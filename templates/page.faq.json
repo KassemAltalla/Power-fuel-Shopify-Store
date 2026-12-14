@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
+    },
+    "faq": {
+      "type": "pf-faq",
+      "blocks": {
+        "cat_orders": {
+          "type": "category",
+          "settings": {
+            "title": "Orders & Payments"
+          }
+        },
+        "q_place_order": {
+          "type": "question",
+          "settings": {
+            "question": "How can I place an order?",
+            "answer": "<p>Browse the store, choose the products you need, select the available options, add them to your cart, and follow the checkout process.</p>",
+            "open_default": true
+          }
+        },
+        "q_modify_order": {
+          "type": "question",
+          "settings": {
+            "question": "Can I modify or cancel my order?",
+            "answer": "<p>Order changes depend on the order status and fulfillment progress. Contact our team as soon as possible with your order details.</p>",
+            "open_default": false
+          }
+        },
+        "q_payment_methods": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods are accepted?",
+            "answer": "<p>Available payment methods are displayed during checkout. The options may vary depending on the store's payment configuration.</p>",
+            "open_default": false
+          }
+        },
+        "cat_products": {
+          "type": "category",
+          "settings": {
+            "title": "Products & Supplements"
+          }
+        },
+        "q_choose_supplement": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right supplement?",
+            "answer": "<p>Start by reviewing the product description, ingredients, serving information, directions, and warnings. Choose products according to your preferences and individual needs.</p>",
+            "open_default": false
+          }
+        },
+        "q_ingredients": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find ingredients and nutritional information?",
+            "answer": "<p>Check the product details page. Available ingredient and supplement information is displayed when provided for that product.</p>",
+            "open_default": false
+          }
+        },
+        "q_balanced_diet": {
+          "type": "question",
+          "settings": {
+            "question": "Can supplements replace a balanced diet?",
+            "answer": "<p>Supplements should complement, not replace, a balanced diet and healthy lifestyle.</p>",
+            "open_default": false
+          }
+        },
+        "cat_shipping": {
+          "type": "category",
+          "settings": {
+            "title": "Shipping & Delivery"
+          }
+        },
+        "q_shipping_info": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find shipping information?",
+            "answer": "<p>Refer to the Shipping Policy page for the currently configured delivery information.</p>",
+            "open_default": false
+          }
+        },
+        "q_delivery_time": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>Delivery estimates depend on the shipping options and destination available at checkout.</p>",
+            "open_default": false
+          }
+        },
+        "cat_returns": {
+          "type": "category",
+          "settings": {
+            "title": "Returns & Refunds"
+          }
+        },
+        "q_request_return": {
+          "type": "question",
+          "settings": {
+            "question": "How do I request a return?",
+            "answer": "<p>Review the Returns & Refunds Policy and contact our team using the Contact Us page.</p>",
+            "open_default": false
+          }
+        },
+        "q_refund_time": {
+          "type": "question",
+          "settings": {
+            "question": "How long do refunds take?",
+            "answer": "<p>Refund processing times depend on the applicable policy and payment provider.</p>",
+            "open_default": false
+          }
+        }
+      },
+      "block_order": [
+        "cat_orders",
+        "q_place_order",
+        "q_modify_order",
+        "q_payment_methods",
+        "cat_products",
+        "q_choose_supplement",
+        "q_ingredients",
+        "q_balanced_diet",
+        "cat_shipping",
+        "q_shipping_info",
+        "q_delivery_time",
+        "cat_returns",
+        "q_request_return",
+        "q_refund_time"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "description": "Find quick answers about ordering, supplements, shipping, and returns at POWER FUEL.",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

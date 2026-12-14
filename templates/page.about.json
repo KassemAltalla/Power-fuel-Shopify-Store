@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
+    },
+    "about-story": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Fuel Your Journey",
+            "heading_size": "h2"
+          }
+        },
+        "intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>POWER FUEL is built around a simple idea: finding the right sports nutrition and fitness essentials should be straightforward.</p><p>Whether you are building a consistent training routine, working toward a new personal goal, or maintaining an active lifestyle, we bring sports nutrition, supplements, and fitness essentials together in one place.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "intro"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "about-pillars": {
+      "type": "rich-text",
+      "blocks": {
+        "story_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Story & What We Offer",
+            "heading_size": "h2"
+          }
+        },
+        "story_body": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>What We Offer:</strong> A focused selection of protein supplements, creatine and amino acids, pre-workout and hydration products, and practical recovery and training accessories.</p><p><strong>Our Approach:</strong> Our goal is to make product discovery easier by organizing relevant options clearly and providing a convenient shopping experience.</p><p><strong>Our Commitment to Customers:</strong> Your goals are personal. Your routine is yours to build. We are here to help you discover the essentials that fit your journey.</p>"
+          }
+        },
+        "cta": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore All Products",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "story_heading",
+        "story_body",
+        "cta"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "about-story",
+    "about-pillars"
+  ]
+}

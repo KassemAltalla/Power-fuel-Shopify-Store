@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
+    },
+    "shipping-content": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shipping Information",
+            "heading_size": "h2"
+          }
+        },
+        "body": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Order Processing:</strong> Orders are prepared according to our current fulfillment schedule after order confirmation.</p><p><strong>Shipping Destinations:</strong> Supported delivery destinations are determined at checkout based on the shipping address you enter.</p><p><strong>Delivery Estimates & Shipping Fees:</strong> Available shipping options, applicable fees, and estimated delivery information are displayed during checkout based on the delivery address.</p><p><strong>Tracking Information:</strong> When tracking details are available for your shipment, they are sent to the contact information provided with your order.</p><p><strong>Delays & Delivery Issues:</strong> If you experience a delivery delay or issue with your shipment, please reach out to our team with your order number.</p><p><strong>Contact Information:</strong> For shipping questions, please contact us through our Contact Us page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "body"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shipping-content"
+  ]
+}

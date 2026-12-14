@@ -1,0 +1,364 @@
+/* ==========================================================================
+   POWER FUEL — Phase 6: Cart Drawer & Full Cart Page Styles
+   Loaded once after assets/pf-product.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Cart Drawer Surface, Header, Count Badge & Empty State
+   -------------------------------------------------------------------------- */
+.cart-drawer .drawer__inner {
+  background-color: var(--pf-color-surface);
+  border-inline-start: var(--pf-border-hairline);
+  padding-inline: var(--pf-space-gutter-md);
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer .drawer__inner {
+    padding-inline: var(--pf-space-gutter-lg);
+  }
+}
+
+.cart-drawer .drawer__header {
+  padding-block: var(--pf-space-gutter-md);
+  border-block-end: var(--pf-border-hairline);
+  margin-block-end: var(--pf-space-gutter-sm);
+}
+
+.cart-drawer .drawer__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-sm);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-sm);
+  font-weight: 700;
+  line-height: var(--pf-lh-headline-sm);
+  color: var(--pf-color-on-surface);
+  margin: 0;
+}
+
+.pf-cart-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 7px;
+  border-radius: var(--pf-radius-full);
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-label-sm);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cart-drawer .drawer__close {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+  color: var(--pf-color-ink);
+  transition: background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.cart-drawer .drawer__close:hover {
+  background-color: var(--pf-color-surface-secondary);
+}
+
+/* Cart Drawer Line Items */
+.cart-drawer .cart-item__image-container,
+.cart-drawer .cart-item__image {
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-surface-secondary);
+  border: var(--pf-border-hairline);
+}
+
+.cart-drawer .cart-item__name {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-body-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-body-md);
+  color: var(--pf-color-on-surface);
+}
+
+.cart-drawer .product-option {
+  font-size: var(--pf-text-body-sm);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.cart-drawer .cart-item__old-price {
+  color: var(--pf-color-surface-muted);
+}
+
+.cart-drawer .cart-item__final-price,
+.cart-drawer .cart-item__totals .price {
+  font-family: var(--pf-font-latin);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.cart-drawer .quantity {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+.cart-drawer .quantity__button,
+.cart-drawer cart-remove-button .button {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+}
+
+/* Cart Drawer Footer, Totals & Actions */
+.cart-drawer .drawer__footer {
+  border-block-start: var(--pf-border-hairline);
+  padding-block: var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface);
+}
+
+.cart-drawer .totals {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.cart-drawer .totals__total {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.cart-drawer .totals__total-value {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-title-lg);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.cart-drawer .tax-note {
+  font-size: var(--pf-text-body-sm);
+  color: var(--pf-color-surface-muted);
+  margin-block: var(--pf-space-gutter-sm) var(--pf-space-gutter-md);
+  text-align: start;
+}
+
+.cart-drawer .cart__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.cart-drawer .cart__checkout-button,
+.cart__blocks .cart__checkout-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-primary);
+  color: var(--pf-color-on-primary);
+  border: 1px solid var(--pf-color-primary);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+}
+
+.cart-drawer .cart__checkout-button::after,
+.cart__blocks .cart__checkout-button::after {
+  box-shadow: none;
+}
+
+.cart-drawer .cart__checkout-button:hover:not([disabled]),
+.cart__blocks .cart__checkout-button:hover:not([disabled]) {
+  background-color: var(--pf-color-primary-hover);
+  border-color: var(--pf-color-primary-hover);
+  color: var(--pf-color-on-primary);
+}
+
+.pf-cart-drawer__secondary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--pf-space-gutter-md);
+  padding-block-start: var(--pf-space-gutter-xs);
+}
+
+.pf-cart-drawer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pf-tap-target);
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-cart-drawer__link:hover {
+  color: var(--pf-color-ink);
+}
+
+/* Error & Discount Presentation */
+.cart-item__error-text:not(:empty),
+#CartDrawer-CartErrors:not(:empty),
+#cart-errors:not(:empty) {
+  display: block;
+  padding: var(--pf-space-gutter-sm) var(--pf-space-gutter-md);
+  margin-block-start: var(--pf-space-gutter-sm);
+  border-radius: var(--pf-radius-default);
+  background-color: var(--pf-color-discount-tint);
+  color: var(--pf-color-discount);
+  font-size: var(--pf-text-body-sm);
+  font-weight: 600;
+}
+
+.discounts__discount {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-xs);
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--pf-radius-full);
+  background-color: var(--pf-color-discount-tint);
+  color: var(--pf-color-discount);
+  font-size: var(--pf-text-label-sm);
+  font-weight: 600;
+}
+
+/* Empty Cart State (Drawer & Page) */
+.cart-drawer__empty-content,
+.cart__warnings {
+  padding: var(--pf-space-section-sm) var(--pf-space-gutter-md);
+}
+
+.cart__empty-text {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+  margin-block-end: var(--pf-space-gutter-md);
+}
+
+/* --------------------------------------------------------------------------
+   2. Full Cart Page (main-cart-items & main-cart-footer)
+   -------------------------------------------------------------------------- */
+cart-items .title-wrapper-with-link {
+  margin-block-end: var(--pf-space-gutter-lg);
+  padding-block-end: var(--pf-space-gutter-md);
+  border-block-end: var(--pf-border-hairline);
+}
+
+cart-items .title--primary {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+@media screen and (min-width: 750px) {
+  cart-items .title--primary {
+    font-size: var(--pf-text-headline-lg);
+  }
+}
+
+cart-items .cart-item__image-container {
+  border-radius: var(--pf-radius-lg);
+  border: var(--pf-border-hairline);
+  background-color: var(--pf-color-surface-secondary);
+  overflow: hidden;
+}
+
+cart-items .cart-item__image {
+  object-fit: contain;
+}
+
+cart-items .cart-item__name {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 600;
+  color: var(--pf-color-on-surface);
+}
+
+cart-items .cart-items th {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  color: var(--pf-color-surface-muted);
+  border-block-end: var(--pf-border-hairline);
+}
+
+cart-items .cart-item td {
+  border-block-end: var(--pf-border-hairline);
+}
+
+cart-items .quantity {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+cart-items .quantity__button,
+cart-items cart-remove-button .button {
+  min-width: var(--pf-tap-target);
+  min-height: var(--pf-tap-target);
+}
+
+/* Order Summary Card on Full Cart Page */
+#main-cart-footer .cart__blocks {
+  background-color: var(--pf-color-surface-secondary);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+  padding: var(--pf-space-gutter-lg);
+}
+
+#main-cart-footer .totals {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pf-space-gutter-md);
+}
+
+#main-cart-footer .totals__total {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-lg);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+#main-cart-footer .totals__total-value {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-headline-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+#main-cart-footer .tax-note {
+  font-size: var(--pf-text-body-sm);
+  color: var(--pf-color-surface-muted);
+  text-align: start;
+}
+
+/* --------------------------------------------------------------------------
+   3. Scoped RTL Logical Property Alignment for Full Cart Page
+   -------------------------------------------------------------------------- */
+[dir='rtl'] cart-items .cart-items th,
+[dir='rtl'] cart-items .cart-item__details {
+  text-align: start;
+}
+
+[dir='rtl'] cart-items .cart-items th.right,
+[dir='rtl'] cart-items .cart-item__totals.right {
+  text-align: end;
+}
+
+[dir='rtl'] cart-items .cart-item > td + td {
+  padding-left: 0;
+  padding-inline-start: 1.5rem;
+}
+
+[dir='rtl'] cart-items .cart-item cart-remove-button {
+  margin-left: 0;
+  margin-inline-start: 1.2rem;
+}

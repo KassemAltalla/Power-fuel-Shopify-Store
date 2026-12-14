@@ -64,7 +64,12 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <h2 class="drawer__heading">
+          {{ 'sections.cart.title' | t }}
+          {%- if cart.item_count > 0 -%}
+            <span class="pf-cart-count-badge pf-tabular-nums" aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </h2>
         <button
           class="drawer__close"
           type="button"
@@ -587,6 +592,18 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          <div class="pf-cart-drawer__secondary-actions">
+            <a href="{{ routes.cart_url }}" class="pf-cart-drawer__link link underlined-link">
+              {{- 'general.cart.view_empty_cart' | t -}}
+            </a>
+            <button
+              type="button"
+              class="pf-cart-drawer__link link underlined-link"
+              onclick="this.closest('cart-drawer').close()"
+            >
+              {{- 'general.continue_shopping' | t -}}
+            </button>
+          </div>
         </div>
       </div>
     </div>

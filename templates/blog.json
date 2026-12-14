@@ -1,5 +1,35 @@
 {
   "sections": {
+    "blog-intro": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Training & Nutrition Insights",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Explore practical insights on sports nutrition, supplement basics, training routines, and building consistent fitness habits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
     "main": {
       "type": "main-blog",
       "settings": {
@@ -8,12 +38,13 @@
         "image_height": "medium",
         "show_date": true,
         "show_author": false,
-        "padding_top": 60,
-        "padding_bottom": 60
+        "padding_top": 32,
+        "padding_bottom": 48
       }
     }
   },
   "order": [
+    "blog-intro",
     "main"
   ]
 }

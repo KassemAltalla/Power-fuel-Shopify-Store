@@ -1,0 +1,153 @@
+{%- liquid
+  assign has_blocks = false
+  if section.blocks.size > 0
+    assign has_blocks = true
+  endif
+-%}
+
+{%- if has_blocks or request.design_mode -%}
+  <section
+    id="pf-faq-{{ section.id }}"
+    class="pf-section pf-faq color-{{ section.settings.color_scheme }}"
+    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="pf-container pf-faq__container">
+      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+        <div class="pf-section-header">
+          <div class="pf-section-header__text">
+            {%- if section.settings.heading != blank -%}
+              <h2 class="pf-section-header__title">{{ section.settings.heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.description != blank -%}
+              <p class="pf-section-header__desc">{{ section.settings.description | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if has_blocks -%}
+        <div class="pf-faq__list">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'category' -%}
+                {%- if block.settings.title != blank -%}
+                  <h2 class="pf-faq__category" {{ block.shopify_attributes }}>
+                    {{- block.settings.title | escape -}}
+                  </h2>
+                {%- endif -%}
+              {%- when 'question' -%}
+                {%- if block.settings.question != blank and block.settings.answer != blank -%}
+                  <details
+                    class="pf-accordion pf-faq__item"
+                    {% if block.settings.open_default %}open{% endif %}
+                    {{ block.shopify_attributes }}
+                  >
+                    <summary class="pf-accordion__summary">
+                      <span class="pf-accordion__title">{{ block.settings.question | escape }}</span>
+                      <span class="pf-accordion__caret" aria-hidden="true">
+                        {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                      </span>
+                    </summary>
+                    <div class="pf-accordion__content rte">
+                      {{- block.settings.answer -}}
+                    </div>
+                  </details>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- elsif request.design_mode -%}
+        <div class="pf-empty-editor-note">
+          {{ 'sections.page.title' | t }}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PF FAQ Accordion",
+  "tag": "div",
+  "class": "pf-section-wrapper",
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading (optional)"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Section description (optional)"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question & answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_default",
+          "label": "Expanded by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PF FAQ Accordion"
+    }
+  ]
+}
+{% endschema %}

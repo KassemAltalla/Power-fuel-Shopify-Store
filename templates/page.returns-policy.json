@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
+    },
+    "returns-content": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Returns & Refunds Overview",
+            "heading_size": "h2"
+          }
+        },
+        "body": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Return Requests:</strong> To inquire about a return or order issue, please contact our support team through the Contact Us page with your order number and details.</p><p><strong>Eligibility & Product Condition:</strong> Return eligibility and product condition requirements are governed by the store's published refund policy.</p><p><strong>Damaged or Incorrect Items:</strong> Please inspect your order upon receipt and contact our team promptly if an item arrives damaged, defective, or incorrect so we can review the issue.</p><p><strong>Refund Processing:</strong> Approved refunds are processed according to the applicable store policy and original payment provider timelines.</p><p><strong>Contacting Support:</strong> For assistance with any order, please use the Contact Us page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "body"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "returns-content"
+  ]
+}
