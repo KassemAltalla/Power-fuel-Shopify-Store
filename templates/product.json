@@ -58,6 +58,19 @@
           "type": "description",
           "settings": {}
         },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Pairs Well With",
+            "make_collapsible_row": false,
+            "icon": "price_tag",
+            "product_list_limit": 4,
+            "products_per_page": 2,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
         "share": {
           "type": "share",
           "settings": {
@@ -76,6 +89,7 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "complementary",
         "share"
       ],
       "settings": {

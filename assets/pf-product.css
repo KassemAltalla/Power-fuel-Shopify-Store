@@ -31,6 +31,17 @@
   min-height: var(--pf-tap-target);
 }
 
+/* Single-image gallery: eliminate excess bottom margin when no thumbnails exist */
+.product__media-list .product__media-item:only-child {
+  width: 100%;
+  max-width: 100%;
+  margin-block-end: 0;
+}
+
+.product__media-wrapper slider-component:only-child {
+  margin-block-end: 0;
+}
+
 /* --------------------------------------------------------------------------
    2. Product Information & Purchase Panel
    -------------------------------------------------------------------------- */
@@ -317,6 +328,93 @@
 
 .pf-allergen-line {
   color: var(--pf-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4A. Optional Sibling Product Links (.pf-siblings)
+   -------------------------------------------------------------------------- */
+.pf-siblings {
+  margin-block-end: var(--pf-space-gutter-lg);
+}
+
+.pf-siblings__heading {
+  margin: 0;
+  margin-block-end: var(--pf-space-gutter-sm);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-lg);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.pf-siblings__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-space-gutter-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-siblings__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-sm);
+  min-height: var(--pf-tap-target);
+  padding-block: 8px;
+  padding-inline: 14px;
+  background-color: var(--pf-color-surface);
+  border: 1px solid var(--pf-color-outline-strong);
+  border-radius: var(--pf-radius-default);
+  text-decoration: none;
+  color: var(--pf-color-on-surface);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  transition:
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-siblings__link:hover,
+.pf-siblings__link:focus-visible {
+  border-color: var(--pf-color-ink);
+  background-color: var(--pf-color-surface-secondary);
+}
+
+.pf-siblings__price {
+  font-family: var(--pf-font-latin);
+  font-size: var(--pf-text-label-sm);
+  color: var(--pf-color-on-surface-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4B. Native Complementary Products Block (.complementary-products)
+   -------------------------------------------------------------------------- */
+.complementary-products__container {
+  margin-block-start: var(--pf-space-gutter-lg);
+  padding-block-start: var(--pf-space-gutter-md);
+  border-block-start: var(--pf-border-hairline);
+}
+
+.complementary-products .accordion__title {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-title-md);
+  font-weight: 700;
+  color: var(--pf-color-on-surface);
+}
+
+.complementary-slide .card--horizontal {
+  background-color: var(--pf-color-surface);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-lg);
+}
+
+.complementary-slide .card--horizontal__quick-add {
+  min-height: var(--pf-tap-target);
+  border-radius: var(--pf-radius-default);
+}
+
+[dir='rtl'] .complementary-products__container {
+  text-align: start;
 }
 
 /* --------------------------------------------------------------------------

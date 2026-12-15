@@ -1,0 +1,37 @@
+{%- doc -%}
+  Renders optional sibling product links (e.g., alternate flavors or weights)
+  when backed by the `custom.sibling_products` product-list metafield.
+  Hides automatically when no valid sibling products exist.
+
+  @example
+  {% render 'pf-sibling-links' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign siblings = product.metafields.custom.sibling_products.value
+  assign is_ar = false
+  assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+  if locale_prefix == 'ar'
+    assign is_ar = true
+  endif
+-%}
+
+{%- if siblings != blank and siblings.count > 0 -%}
+  <div class="pf-siblings" aria-label="{% if is_ar %}خيارات أخرى مشابهة{% else %}Other available options{% endif %}">
+    <p class="pf-siblings__heading">
+      {%- if is_ar -%}خيارات أخرى متوفرة{%- else -%}Other Available Options{%- endif -%}
+    </p>
+    <ul class="pf-siblings__list" role="list">
+      {%- for sibling in siblings -%}
+        {%- if sibling != blank and sibling.id != product.id -%}
+          <li class="pf-siblings__item">
+            <a href="{{ sibling.url }}" class="pf-siblings__link">
+              <span class="pf-siblings__title">{{ sibling.title | escape }}</span>
+              <span class="pf-siblings__price pf-tabular-nums">{{ sibling.price | money }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

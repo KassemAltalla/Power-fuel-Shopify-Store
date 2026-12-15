@@ -15,6 +15,8 @@
   assign mf_directions = product.metafields.custom.directions
   assign mf_warnings = product.metafields.custom.warnings
   assign mf_allergens = product.metafields.custom.allergen_info
+  assign mf_specs = product.metafields.custom.specifications
+  assign mf_siblings = product.metafields.custom.sibling_products.value
 
   assign has_policy_block = false
   if section.settings.show_shipping_returns and section.settings.shipping_returns_page != blank
@@ -24,7 +26,7 @@
   endif
 
   assign has_any_content = false
-  if has_specs or mf_supplement_facts != blank or mf_ingredients != blank or mf_benefits != blank or mf_directions != blank or mf_warnings != blank or mf_allergens != blank or has_policy_block
+  if has_specs or mf_supplement_facts != blank or mf_ingredients != blank or mf_benefits != blank or mf_directions != blank or mf_warnings != blank or mf_allergens != blank or mf_specs != blank or mf_siblings != blank or has_policy_block
     assign has_any_content = true
   endif
 
@@ -115,7 +117,23 @@
       {%- endif -%}
 
       {%- if has_any_content -%}
+        {%- render 'pf-sibling-links' -%}
         <div class="pf-accordions">
+          {%- if mf_specs != blank -%}
+            <details class="pf-accordion" open>
+              <summary class="pf-accordion__summary">
+                <span class="pf-accordion__title">
+                  {%- if is_ar -%}مواصفات المنتج{%- else -%}Product Specifications{%- endif -%}
+                </span>
+                <span class="pf-accordion__caret" aria-hidden="true">
+                  {%- render 'pf-icon', name: 'caret', size: 'sm' -%}
+                </span>
+              </summary>
+              <div class="pf-accordion__content rte pf-tabular-nums">
+                {{ mf_specs | metafield_tag }}
+              </div>
+            </details>
+          {%- endif -%}
           {%- if mf_supplement_facts != blank -%}
             <details class="pf-accordion" {% if section.settings.open_supplement_facts %}open{% endif %}>
               <summary class="pf-accordion__summary">

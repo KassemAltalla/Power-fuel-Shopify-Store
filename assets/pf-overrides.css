@@ -150,6 +150,11 @@ body {
   transform: scaleX(-1);
 }
 
+/* Prevent double-flip when icon-arrow is already wrapped in .pf-icon-flip */
+[dir='rtl'] .pf-icon-flip .icon-arrow {
+  transform: none;
+}
+
 [dir='rtl'] .link .icon-arrow {
   margin-left: 0;
   margin-inline-start: 0.4rem;
