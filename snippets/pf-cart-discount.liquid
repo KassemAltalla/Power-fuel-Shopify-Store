@@ -1,0 +1,42 @@
+{%- doc -%}
+  Renders a Shopify Cart API-backed discount code input inside the cart drawer.
+
+  @example
+  {% render 'pf-cart-discount' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign is_ar = false
+  assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+  if locale_prefix == 'ar'
+    assign is_ar = true
+  endif
+-%}
+
+<pf-cart-discount
+  class="pf-cart-discount"
+  data-update-url="{{ routes.cart_update_url }}"
+  data-msg-empty="{% if is_ar %}يرجى إدخال كود الخصم أولاً.{% else %}Please enter a discount code first.{% endif %}"
+  data-msg-invalid="{% if is_ar %}كود الخصم غير صالح أو غير قابل للتطبيق على سلتك.{% else %}This discount code is not valid or not applicable to your cart.{% endif %}"
+  data-msg-applied="{% if is_ar %}تم تطبيق كود الخصم بنجاح.{% else %}Discount code applied.{% endif %}"
+  data-msg-error="{% if is_ar %}تعذر التحقق من كود الخصم حالياً. يمكنك تجربته عند إتمام الطلب.{% else %}Could not verify the discount code right now. You can apply it at checkout.{% endif %}"
+>
+  <label class="pf-cart-discount__heading" for="CartDrawer-DiscountCode">
+    {%- if is_ar -%}هل لديك كود خصم؟{%- else -%}Have a discount code?{%- endif -%}
+  </label>
+  <div class="pf-cart-discount__controls">
+    <input
+      id="CartDrawer-DiscountCode"
+      type="text"
+      class="pf-cart-discount__input"
+      name="pf_discount_code"
+      autocomplete="off"
+      autocapitalize="characters"
+      placeholder="{% if is_ar %}أدخل كود الخصم{% else %}Enter discount code{% endif %}"
+    >
+    <button type="button" class="pf-cart-discount__apply">
+      {%- if is_ar -%}تطبيق{%- else -%}Apply{%- endif -%}
+    </button>
+  </div>
+  <p class="pf-cart-discount__feedback" role="status" aria-live="polite" hidden></p>
+</pf-cart-discount>

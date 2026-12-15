@@ -12,6 +12,7 @@
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'pf-cart-discount.js' | asset_url }}" defer="defer"></script>
 
 <style>
   .drawer {
@@ -81,6 +82,7 @@
           </span>
         </button>
       </div>
+      {%- render 'pf-free-shipping-bar' -%}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
@@ -514,6 +516,11 @@
         {%- endif -%}
 
         <!-- Start blocks -->
+        <!-- Discount Code -->
+        {%- if cart != empty -%}
+          {%- render 'pf-cart-discount' -%}
+        {%- endif -%}
+
         <!-- Subtotals -->
 
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
@@ -593,12 +600,12 @@
             {{ 'sections.cart.checkout' | t }}
           </button>
           <div class="pf-cart-drawer__secondary-actions">
-            <a href="{{ routes.cart_url }}" class="pf-cart-drawer__link link underlined-link">
+            <a href="{{ routes.cart_url }}" class="pf-cart-drawer__action-btn pf-cart-drawer__action-btn--view">
               {{- 'general.cart.view_empty_cart' | t -}}
             </a>
             <button
               type="button"
-              class="pf-cart-drawer__link link underlined-link"
+              class="pf-cart-drawer__action-btn pf-cart-drawer__action-btn--continue"
               onclick="this.closest('cart-drawer').close()"
             >
               {{- 'general.continue_shopping' | t -}}

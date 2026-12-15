@@ -1,0 +1,71 @@
+{%- doc -%}
+  Renders a dynamic free-shipping progress bar inside the cart drawer.
+  Note: Visual progress indicator only; actual free shipping requires matching
+  shipping rate configuration in Shopify Admin.
+
+  @example
+  {% render 'pf-free-shipping-bar' %}
+{%- enddoc -%}
+
+{%- if settings.pf_enable_free_shipping_bar and cart != empty -%}
+  {%- liquid
+    assign threshold_sar = settings.pf_free_shipping_threshold | default: 300
+    assign threshold_cents = threshold_sar | times: 100
+    assign current_cents = cart.total_price | default: 0
+    assign remaining_cents = threshold_cents | minus: current_cents
+    assign unlocked = false
+    if remaining_cents <= 0
+      assign unlocked = true
+      assign remaining_cents = 0
+      assign progress_pct = 100
+    elsif threshold_cents > 0
+      assign progress_pct = current_cents | times: 100 | divided_by: threshold_cents | at_most: 100 | at_least: 0
+    else
+      assign progress_pct = 0
+    endif
+
+    assign remaining_money = remaining_cents | money
+    assign is_ar = false
+    assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+    if locale_prefix == 'ar'
+      assign is_ar = true
+    endif
+  -%}
+
+  <div class="pf-shipping-progress{% if unlocked %} pf-shipping-progress--unlocked{% endif %}" role="status" aria-live="polite">
+    <div class="pf-shipping-progress__header">
+      <span class="pf-shipping-progress__icon" aria-hidden="true">
+        {%- if unlocked -%}
+          {%- render 'pf-icon', name: 'checkmark', size: 'sm' -%}
+        {%- else -%}
+          {%- render 'pf-icon', name: 'truck', size: 'sm' -%}
+        {%- endif -%}
+      </span>
+      <p class="pf-shipping-progress__text">
+        {%- if unlocked -%}
+          {%- if is_ar -%}
+            لقد حصلت على شحن مجاني!
+          {%- else -%}
+            You've unlocked free shipping!
+          {%- endif -%}
+        {%- else -%}
+          {%- if is_ar -%}
+            أضف <strong class="pf-tabular-nums">{{ remaining_money }}</strong> إضافية للحصول على شحن مجاني.
+          {%- else -%}
+            Add <strong class="pf-tabular-nums">{{ remaining_money }}</strong> more to unlock free shipping.
+          {%- endif -%}
+        {%- endif -%}
+      </p>
+    </div>
+    <div
+      class="pf-shipping-progress__track"
+      role="progressbar"
+      aria-valuenow="{{ progress_pct }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="{% if is_ar %}تقدم الشحن المجاني{% else %}Free shipping progress{% endif %}"
+    >
+      <div class="pf-shipping-progress__fill" style="width: {{ progress_pct }}%;"></div>
+    </div>
+  </div>
+{%- endif -%}

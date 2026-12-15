@@ -64,6 +64,206 @@
   background-color: var(--pf-color-surface-secondary);
 }
 
+/* --------------------------------------------------------------------------
+   1A. Cart Drawer Free Shipping Progress Bar (300 SAR)
+   -------------------------------------------------------------------------- */
+.pf-shipping-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+  padding: 12px 14px;
+  margin-block-end: var(--pf-space-gutter-md);
+  background-color: var(--pf-color-surface-secondary);
+  border: var(--pf-border-hairline);
+  border-radius: var(--pf-radius-default);
+}
+
+.pf-shipping-progress--unlocked {
+  background-color: var(--pf-color-success-tint);
+  border-color: var(--pf-color-success);
+}
+
+.pf-shipping-progress__header {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.pf-shipping-progress__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--pf-color-ink);
+}
+
+.pf-shipping-progress--unlocked .pf-shipping-progress__icon {
+  color: var(--pf-color-success);
+}
+
+.pf-shipping-progress__text {
+  margin: 0;
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 500;
+  line-height: var(--pf-lh-label-md);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-shipping-progress--unlocked .pf-shipping-progress__text {
+  color: var(--pf-color-success);
+  font-weight: 600;
+}
+
+.pf-shipping-progress__track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--pf-color-outline);
+  border-radius: var(--pf-radius-full);
+  overflow: hidden;
+}
+
+.pf-shipping-progress__fill,
+.pf-shipping-progress__fill:empty {
+  display: block;
+  height: 100%;
+  background-color: var(--pf-color-primary);
+  border-radius: var(--pf-radius-full);
+  transition: width var(--pf-motion-surface-duration) var(--pf-motion-surface-easing);
+}
+
+.pf-shipping-progress--unlocked .pf-shipping-progress__fill {
+  background-color: var(--pf-color-success);
+}
+
+/* --------------------------------------------------------------------------
+   1B. Cart Drawer Item Table Headings
+   -------------------------------------------------------------------------- */
+.cart-drawer .cart-items thead {
+  background-color: var(--pf-color-surface-secondary);
+  border-radius: var(--pf-radius-sm);
+  margin-block-end: var(--pf-space-gutter-sm);
+}
+
+.cart-drawer .cart-items thead th {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 700;
+  line-height: var(--pf-lh-label-md);
+  color: var(--pf-color-on-surface);
+  text-transform: none;
+  letter-spacing: 0;
+  vertical-align: middle;
+  padding-block: 10px;
+  padding-inline: 10px;
+  border-block-end: var(--pf-border-hairline);
+}
+
+.cart-drawer .cart-items thead th#CartDrawer-ColumnProduct {
+  text-align: start;
+}
+
+.cart-drawer .cart-items thead th#CartDrawer-ColumnTotal {
+  text-align: end;
+}
+
+/* --------------------------------------------------------------------------
+   1C. Cart Drawer Discount Code Section
+   -------------------------------------------------------------------------- */
+.pf-cart-discount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-space-gutter-sm);
+  padding-block-end: var(--pf-space-gutter-md);
+  margin-block-end: var(--pf-space-gutter-md);
+  border-block-end: var(--pf-border-hairline);
+}
+
+.pf-cart-discount__heading {
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  line-height: var(--pf-lh-label-md);
+  color: var(--pf-color-on-surface);
+}
+
+.pf-cart-discount__controls {
+  display: flex;
+  align-items: stretch;
+  gap: var(--pf-space-gutter-sm);
+}
+
+.pf-cart-discount__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--pf-tap-target);
+  padding-block: 8px;
+  padding-inline: 12px;
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  border: 1px solid var(--pf-color-outline-strong);
+  border-radius: var(--pf-radius-default);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-body-md);
+  line-height: var(--pf-lh-body-md);
+}
+
+.pf-cart-discount__input:focus-visible {
+  outline: var(--pf-focus-ring);
+  outline-offset: var(--pf-focus-offset);
+  border-color: var(--pf-color-ink);
+}
+
+.pf-cart-discount__apply {
+  flex-shrink: 0;
+  min-height: var(--pf-tap-target);
+  padding-block: 8px;
+  padding-inline: 18px;
+  background-color: var(--pf-color-ink);
+  color: var(--pf-color-on-ink);
+  border: 1px solid var(--pf-color-ink);
+  border-radius: var(--pf-radius-default);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
+}
+
+.pf-cart-discount__apply:hover:not([disabled]) {
+  background-color: var(--pf-color-on-surface-secondary);
+  border-color: var(--pf-color-on-surface-secondary);
+}
+
+.pf-cart-discount__apply[disabled],
+.pf-cart-discount__input[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pf-cart-discount__feedback {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--pf-radius-sm);
+  font-family: var(--pf-font-arabic);
+  font-size: var(--pf-text-body-sm);
+  font-weight: 600;
+  line-height: var(--pf-lh-body-sm);
+}
+
+.pf-cart-discount__feedback--error {
+  background-color: var(--pf-color-discount-tint);
+  color: var(--pf-color-discount);
+}
+
+.pf-cart-discount__feedback--success {
+  background-color: var(--pf-color-success-tint);
+  color: var(--pf-color-success);
+}
+
 /* Cart Drawer Line Items */
 .cart-drawer .cart-item__image-container,
 .cart-drawer .cart-item__image {
@@ -174,30 +374,64 @@
 }
 
 .pf-cart-drawer__secondary-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  gap: var(--pf-space-gutter-md);
+  gap: var(--pf-space-gutter-sm);
   padding-block-start: var(--pf-space-gutter-xs);
 }
 
-.pf-cart-drawer__link {
+.pf-cart-drawer__action-btn,
+.pf-cart-drawer__action-btn:link,
+.pf-cart-drawer__action-btn:visited,
+.pf-cart-drawer__action-btn:hover,
+.pf-cart-drawer__action-btn:focus,
+.pf-cart-drawer__action-btn:active {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   min-height: var(--pf-tap-target);
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
+  width: 100%;
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-radius: var(--pf-radius-default);
   font-family: var(--pf-font-arabic);
   font-size: var(--pf-text-label-md);
   font-weight: 600;
-  color: var(--pf-color-on-surface-secondary);
+  line-height: var(--pf-lh-label-md);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    border-color var(--pf-motion-state-duration) var(--pf-motion-state-easing),
+    color var(--pf-motion-state-duration) var(--pf-motion-state-easing);
 }
 
-.pf-cart-drawer__link:hover {
+.pf-cart-drawer__action-btn--view {
+  background-color: var(--pf-color-surface);
+  color: var(--pf-color-on-surface);
+  border: 1px solid var(--pf-color-outline-strong);
+}
+
+.pf-cart-drawer__action-btn--view:hover,
+.pf-cart-drawer__action-btn--view:focus-visible {
+  background-color: var(--pf-color-surface-secondary);
+  border-color: var(--pf-color-ink);
+  color: var(--pf-color-ink);
+}
+
+.pf-cart-drawer__action-btn--continue {
+  background-color: var(--pf-color-surface-secondary);
+  color: var(--pf-color-on-surface);
+  border: 1px solid var(--pf-color-outline);
+}
+
+.pf-cart-drawer__action-btn--continue:hover,
+.pf-cart-drawer__action-btn--continue:focus-visible {
+  background-color: var(--pf-color-outline);
+  border-color: var(--pf-color-outline-strong);
   color: var(--pf-color-ink);
 }
 

@@ -1451,11 +1451,18 @@
         "default": "scheme-1"
       },
       {
+        "type": "checkbox",
+        "id": "pf_enable_free_shipping_bar",
+        "label": "Show free shipping progress bar in cart drawer",
+        "info": "Visual indicator only. Ensure matching free shipping rates are configured in Shopify Shipping settings.",
+        "default": true
+      },
+      {
         "type": "number",
         "id": "pf_free_shipping_threshold",
         "label": "Free shipping threshold (SAR)",
-        "info": "Order subtotal in SAR required for free shipping (configuration only).",
-        "default": 299
+        "info": "Order subtotal in SAR required for free shipping (must match Shopify Shipping profile).",
+        "default": 300
       }
     ]
   }
