@@ -36,6 +36,7 @@
           "type": "category",
           "settings": {
             "collection": "creatine-amino-acids",
+            "custom_image": "shopify://shop_images/61rRQoim1wL._AC_SL1000.jpg",
             "custom_title": "Creatine & Performance",
             "description": "Explore creatine, amino acids, and performance-focused supplements for your training and fitness goals."
           }
@@ -44,6 +45,7 @@
           "type": "category",
           "settings": {
             "collection": "energy-hydration",
+            "custom_image": "shopify://shop_images/61javUNPbbL._AC_SL1500.jpg",
             "custom_title": "Pre-Workout & Energy",
             "description": "Discover pre-workout and hydration products designed to complement your pre-training routine and demanding sessions."
           }
@@ -52,6 +54,7 @@
           "type": "category",
           "settings": {
             "collection": "protein",
+            "custom_image": "shopify://shop_images/710z7jCwh4L._AC_SL1440.jpg",
             "custom_title": "Protein & Recovery",
             "description": "Explore protein supplements and daily nutrition essentials designed to complement your training routine."
           }
