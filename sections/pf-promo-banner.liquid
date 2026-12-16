@@ -5,21 +5,63 @@
   if desktop_img != blank or mobile_img != blank
     assign has_media = true
   endif
+
+  assign show_heading = false
+  if section.settings.show_heading and section.settings.heading != blank
+    assign show_heading = true
+  endif
+
+  assign show_description = false
+  if section.settings.show_description and section.settings.description != blank
+    assign show_description = true
+  endif
+
+  assign show_primary = false
+  if section.settings.show_primary_cta and section.settings.cta_label != blank
+    assign show_primary = true
+  endif
+
+  assign show_secondary = false
+  if section.settings.show_secondary_cta and section.settings.secondary_cta_label != blank
+    assign show_secondary = true
+  endif
+
   assign has_content = false
-  if section.settings.heading != blank or section.settings.description != blank or section.settings.cta_label != blank or has_media
+  if show_heading or show_description or show_primary or show_secondary or has_media
     assign has_content = true
   endif
+
   assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+
+  assign promo_style = '--pf-sec-pt: ' | append: section.settings.padding_top | append: 'px;'
+  assign promo_style = promo_style | append: ' --pf-sec-pb: ' | append: section.settings.padding_bottom | append: 'px;'
+  assign promo_style = promo_style | append: ' --pf-promo-overlay: ' | append: overlay_alpha | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-overlay-color: ' | append: section.settings.overlay_color | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-focal-desktop: ' | append: section.settings.desktop_image_focal_point | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-focal-mobile: ' | append: section.settings.mobile_image_focal_point | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-h-desktop: ' | append: section.settings.desktop_height | append: 'px;'
+  assign promo_style = promo_style | append: ' --pf-promo-h-mobile: ' | append: section.settings.mobile_height | append: 'px;'
+  assign promo_style = promo_style | append: ' --pf-promo-max-w: ' | append: section.settings.content_max_width | append: 'px;'
+  assign promo_style = promo_style | append: ' --pf-promo-pbtn-bg: ' | append: section.settings.primary_btn_bg | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-pbtn-text: ' | append: section.settings.primary_btn_text | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-sbtn-bg: ' | append: section.settings.secondary_btn_bg | append: ';'
+  assign promo_style = promo_style | append: ' --pf-promo-sbtn-text: ' | append: section.settings.secondary_btn_text | append: ';'
+  if section.settings.heading_color != blank and section.settings.heading_color != 'rgba(0,0,0,0)'
+    assign promo_style = promo_style | append: ' --pf-promo-heading-color: ' | append: section.settings.heading_color | append: ';'
+  endif
+  if section.settings.description_color != blank and section.settings.description_color != 'rgba(0,0,0,0)'
+    assign promo_style = promo_style | append: ' --pf-promo-desc-color: ' | append: section.settings.description_color | append: ';'
+  endif
 -%}
 
 {%- if has_content or request.design_mode -%}
   <section
     id="pf-promo-{{ section.id }}"
     class="pf-section pf-promo color-{{ section.settings.color_scheme }}"
-    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-promo-overlay: {{ overlay_alpha }};"
+    style="{{ promo_style }}"
   >
     <div class="pf-container">
-      <div class="pf-promo__card{% if has_media %} pf-promo__card--has-media{% endif %} pf-promo__align--{{ section.settings.content_alignment }} pf-promo__tone--{{ section.settings.text_tone }}">
+      <div class="pf-promo__card{% if has_media %} pf-promo__card--has-media{% endif %} pf-promo__align--{{ section.settings.content_alignment }} pf-promo__valign--{{ section.settings.content_position }} pf-promo__tone--{{ section.settings.text_tone }}">
         {%- if has_media -%}
           <div class="pf-promo__media">
             {%- if desktop_img != blank -%}
@@ -59,22 +101,34 @@
             </div>
           {%- endif -%}
 
-          {%- if section.settings.heading != blank -%}
+          {%- if show_heading -%}
             <h2 class="pf-promo__heading">{{ section.settings.heading | escape }}</h2>
           {%- endif -%}
 
-          {%- if section.settings.description != blank -%}
+          {%- if show_description -%}
             <div class="pf-promo__description rte">{{ section.settings.description }}</div>
           {%- endif -%}
 
-          {%- if section.settings.cta_label != blank -%}
+          {%- if show_primary or show_secondary -%}
             <div class="pf-promo__actions">
-              {%- render 'pf-button',
-                label: section.settings.cta_label,
-                href: section.settings.cta_url,
-                variant: 'primary',
-                size: 'md'
-              -%}
+              {%- if show_primary -%}
+                {%- render 'pf-button',
+                  label: section.settings.cta_label,
+                  href: section.settings.cta_url,
+                  variant: 'primary',
+                  size: 'md',
+                  class: 'pf-promo__btn--primary'
+                -%}
+              {%- endif -%}
+              {%- if show_secondary -%}
+                {%- render 'pf-button',
+                  label: section.settings.secondary_cta_label,
+                  href: section.settings.secondary_cta_url,
+                  variant: 'secondary',
+                  size: 'md',
+                  class: 'pf-promo__btn--secondary'
+                -%}
+              {%- endif -%}
             </div>
           {%- endif -%}
         </div>
@@ -90,9 +144,19 @@
   "class": "pf-section-wrapper",
   "settings": [
     {
+      "type": "header",
+      "content": "Content"
+    },
+    {
       "type": "text",
       "id": "eyebrow_badge",
       "label": "Eyebrow badge (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
     },
     {
       "type": "text",
@@ -100,19 +164,55 @@
       "label": "Heading"
     },
     {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
       "type": "richtext",
       "id": "description",
       "label": "Description"
     },
     {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_primary_cta",
+      "label": "Show primary button",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "cta_label",
-      "label": "Button label"
+      "label": "Primary button label"
     },
     {
       "type": "url",
       "id": "cta_url",
-      "label": "Button link"
+      "label": "Primary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_cta",
+      "label": "Show secondary button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Images & Overlay"
     },
     {
       "type": "image_picker",
@@ -125,6 +225,38 @@
       "label": "Mobile image (optional)"
     },
     {
+      "type": "select",
+      "id": "desktop_image_focal_point",
+      "label": "Desktop image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_focal_point",
+      "label": "Mobile image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#111827"
+    },
+    {
       "type": "range",
       "id": "overlay_opacity",
       "min": 0,
@@ -133,6 +265,10 @@
       "unit": "%",
       "label": "Image overlay opacity",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout & Height"
     },
     {
       "type": "select",
@@ -147,6 +283,51 @@
     },
     {
       "type": "select",
+      "id": "content_position",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "label": "Max content width",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 200,
+      "max": 560,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop minimum height",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 200,
+      "max": 480,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile minimum height",
+      "default": 260
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "select",
       "id": "text_tone",
       "label": "Text color tone",
       "options": [
@@ -156,10 +337,48 @@
       "default": "dark"
     },
     {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color override (optional)"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color override (optional)"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_bg",
+      "label": "Primary button background",
+      "default": "#A3E635"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_text",
+      "label": "Primary button text",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_bg",
+      "label": "Secondary button background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_text",
+      "label": "Secondary button text",
+      "default": "#111827"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
     },
     {
       "type": "range",

@@ -5,22 +5,47 @@
       assign valid_review_count = valid_review_count | plus: 1
     endif
   endfor
+
+  assign show_section = false
+  if section.settings.show_section
+    if valid_review_count > 0 or request.design_mode
+      assign show_section = true
+    endif
+  endif
+
+  assign rev_style = '--pf-sec-pt: ' | append: section.settings.padding_top | append: 'px;'
+  assign rev_style = rev_style | append: ' --pf-sec-pb: ' | append: section.settings.padding_bottom | append: 'px;'
+  assign rev_style = rev_style | append: ' --pf-cols-desktop: ' | append: section.settings.columns_desktop | append: ';'
+  assign rev_style = rev_style | append: ' --pf-cols-mobile: ' | append: section.settings.columns_mobile | append: ';'
+  assign rev_style = rev_style | append: ' --pf-rev-card-bg: ' | append: section.settings.card_bg_color | append: ';'
+  assign rev_style = rev_style | append: ' --pf-rev-text-color: ' | append: section.settings.text_color | append: ';'
+  assign rev_style = rev_style | append: ' --pf-rev-star-color: ' | append: section.settings.star_color | append: ';'
+  assign rev_style = rev_style | append: ' --pf-rev-card-radius: ' | append: section.settings.card_border_radius | append: 'px;'
+  assign rev_style = rev_style | append: ' --pf-rev-gap: ' | append: section.settings.card_spacing | append: 'px;'
 -%}
 
-{%- if valid_review_count > 0 or request.design_mode -%}
+{%- if show_section -%}
   <section
     id="pf-reviews-{{ section.id }}"
     class="pf-section pf-reviews color-{{ section.settings.color_scheme }}"
-    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-cols-desktop: {{ section.settings.columns_desktop }};"
+    style="{{ rev_style }}"
   >
     <div class="pf-container">
-      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+      {%- assign show_header = false -%}
+      {%- if section.settings.show_heading and section.settings.heading != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+      {%- if section.settings.show_description and section.settings.description != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+
+      {%- if show_header -%}
         <div class="pf-section-header">
           <div class="pf-section-header__text">
-            {%- if section.settings.heading != blank -%}
+            {%- if section.settings.show_heading and section.settings.heading != blank -%}
               <h2 class="pf-section-header__title">{{ section.settings.heading | escape }}</h2>
             {%- endif -%}
-            {%- if section.settings.description != blank -%}
+            {%- if section.settings.show_description and section.settings.description != blank -%}
               <p class="pf-section-header__desc">{{ section.settings.description | escape }}</p>
             {%- endif -%}
           </div>
@@ -55,12 +80,32 @@
                   </blockquote>
 
                   <footer class="pf-review-card__footer">
-                    <span class="pf-review-card__author">{{ block.settings.customer_name | escape }}</span>
-                    {%- if block.settings.product != blank -%}
-                      <a href="{{ block.settings.product.url }}" class="pf-review-card__product">
-                        {{ block.settings.product.title | escape }}
-                      </a>
-                    {%- endif -%}
+                    <div class="pf-review-card__author-row">
+                      {%- if block.settings.customer_image != blank -%}
+                        {{
+                          block.settings.customer_image
+                          | image_url: width: 96
+                          | image_tag:
+                            class: 'pf-review-card__avatar',
+                            widths: '48, 96',
+                            sizes: '40px',
+                            loading: 'lazy',
+                            alt: block.settings.customer_image.alt | default: block.settings.customer_name | escape
+                        }}
+                      {%- endif -%}
+                      <div class="pf-review-card__meta">
+                        <span class="pf-review-card__author">{{ block.settings.customer_name | escape }}</span>
+                        {%- if block.settings.product != blank -%}
+                          <a href="{{ block.settings.product.url }}" class="pf-review-card__product">
+                            {{ block.settings.product.title | escape }}
+                          </a>
+                        {%- elsif block.settings.product_name != blank -%}
+                          <span class="pf-review-card__product pf-review-card__product--static">
+                            {{ block.settings.product_name | escape }}
+                          </span>
+                        {%- endif -%}
+                      </div>
+                    </div>
                   </footer>
                 </article>
               </li>
@@ -84,14 +129,40 @@
   "max_blocks": 12,
   "settings": [
     {
+      "type": "header",
+      "content": "Visibility & Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading"
     },
     {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "description",
       "label": "Description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Cards"
     },
     {
       "type": "range",
@@ -103,10 +174,66 @@
       "default": 3
     },
     {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_spacing",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Card gap",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-2"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Card text color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star rating color",
+      "default": "#F59E0B"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
     },
     {
       "type": "range",
@@ -140,6 +267,11 @@
           "label": "Customer display name"
         },
         {
+          "type": "image_picker",
+          "id": "customer_image",
+          "label": "Customer photo (optional)"
+        },
+        {
           "type": "textarea",
           "id": "review_text",
           "label": "Review text"
@@ -157,6 +289,11 @@
           "type": "product",
           "id": "product",
           "label": "Referenced product (optional)"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product name text (optional fallback)"
         }
       ]
     }

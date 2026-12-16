@@ -5,103 +5,160 @@
   if desktop_img != blank or mobile_img != blank
     assign has_media = true
   endif
+
+  assign show_heading = section.settings.show_heading
+  assign show_desc = section.settings.show_description
+  assign show_primary = section.settings.show_primary_cta
+  assign show_secondary = section.settings.show_secondary_cta
+
   assign has_content = false
-  if has_media or section.settings.heading != blank or section.settings.description != blank or section.settings.primary_cta_label != blank or section.settings.secondary_cta_label != blank
+  if has_media
+    assign has_content = true
+  elsif show_heading and section.settings.heading != blank
+    assign has_content = true
+  elsif show_desc and section.settings.description != blank
+    assign has_content = true
+  elsif show_primary and section.settings.primary_cta_label != blank
+    assign has_content = true
+  elsif show_secondary and section.settings.secondary_cta_label != blank
     assign has_content = true
   endif
+
   assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
   assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign mobile_focal = section.settings.mobile_image_focal_point | default: section.settings.image_focal_point
 -%}
 
 {%- if has_content or request.design_mode -%}
-<section
-  id="pf-hero-{{ section.id }}"
-  class="pf-section pf-hero color-{{ section.settings.color_scheme }}"
-  style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-hero-overlay: {{ overlay_alpha }}; --pf-hero-focal: {{ section.settings.image_focal_point }};"
->
-  <div class="pf-container">
-    <div class="pf-hero__frame{% if has_media %} pf-hero__frame--has-media{% endif %} pf-hero__align--{{ section.settings.content_alignment }} pf-hero__pos--{{ section.settings.content_position }}">
-      {%- if has_media -%}
-        <div class="pf-hero__media">
-          {%- if desktop_img != blank -%}
-            {{
-              desktop_img
-              | image_url: width: 1920
-              | image_tag:
-                class: 'pf-hero__img pf-hero__img--desktop',
-                widths: '750, 1100, 1280, 1600, 1920',
-                sizes: '(min-width: 1280px) 1280px, 100vw',
-                loading: 'eager',
-                fetchpriority: 'high',
-                alt: desktop_img.alt | default: section.settings.heading | escape
-            }}
+  <section
+    id="pf-hero-{{ section.id }}"
+    class="pf-section pf-hero color-{{ section.settings.color_scheme }}"
+    style="
+      --pf-sec-pt: {{ section.settings.padding_top }}px;
+      --pf-sec-pb: {{ section.settings.padding_bottom }}px;
+      --pf-hero-bg: {{ section.settings.fallback_bg_color }};
+      --pf-hero-heading-color: {{ section.settings.heading_color }};
+      --pf-hero-desc-color: {{ section.settings.description_color }};
+      --pf-hero-pbtn-bg: {{ section.settings.primary_btn_bg }};
+      --pf-hero-pbtn-text: {{ section.settings.primary_btn_text }};
+      --pf-hero-sbtn-bg: {{ section.settings.secondary_btn_bg }};
+      --pf-hero-sbtn-text: {{ section.settings.secondary_btn_text }};
+      --pf-hero-overlay-color: {{ section.settings.overlay_color.red }}, {{ section.settings.overlay_color.green }}, {{ section.settings.overlay_color.blue }};
+      --pf-hero-overlay: {{ overlay_alpha }};
+      --pf-hero-focal: {{ section.settings.image_focal_point }};
+      --pf-hero-focal-mobile: {{ mobile_focal }};
+      --pf-hero-fit: {{ section.settings.image_fit }};
+      --pf-hero-max-w: {{ section.settings.content_max_width }}px;
+      --pf-hero-h-desktop: {{ section.settings.desktop_height }}px;
+      --pf-hero-h-mobile: {{ section.settings.mobile_height }}px;
+      --pf-hero-h-size-d: {{ section.settings.desktop_heading_size }}px;
+      --pf-hero-h-size-m: {{ section.settings.mobile_heading_size }}px;
+      --pf-hero-d-size-d: {{ section.settings.desktop_desc_size }}px;
+      --pf-hero-d-size-m: {{ section.settings.mobile_desc_size }}px;
+      --pf-hero-content-pad: {{ section.settings.content_padding }}px;
+    "
+  >
+    <div class="pf-container">
+      <div class="pf-hero__frame pf-hero__frame--custom{% if has_media %} pf-hero__frame--has-media{% endif %} pf-hero__align--{{ section.settings.content_alignment }} pf-hero__pos--{{ section.settings.content_position }}">
+        {%- if has_media -%}
+          <div class="pf-hero__media">
+            {%- if desktop_img != blank -%}
+              {{
+                desktop_img
+                | image_url: width: 1920
+                | image_tag:
+                  class: 'pf-hero__img pf-hero__img--desktop',
+                  widths: '750, 1100, 1280, 1600, 1920',
+                  sizes: '(min-width: 1280px) 1280px, 100vw',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  alt: desktop_img.alt | default: section.settings.heading | escape
+              }}
+            {%- endif -%}
+            {%- if mobile_img != blank -%}
+              {{
+                mobile_img
+                | image_url: width: 900
+                | image_tag:
+                  class: 'pf-hero__img pf-hero__img--mobile',
+                  widths: '375, 550, 750, 900',
+                  sizes: '100vw',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  alt: mobile_img.alt | default: section.settings.heading | escape
+              }}
+            {%- endif -%}
+            {%- assign overlay_style = section.settings.overlay_style | default: 'solid' -%}
+            {%- if overlay_style == 'solid' and section.settings.overlay_opacity > 0 -%}
+              <span class="pf-hero__overlay" aria-hidden="true"></span>
+            {%- elsif overlay_style == 'gradient' -%}
+              <span class="pf-hero__overlay pf-hero__overlay--gradient" aria-hidden="true"></span>
+            {%- elsif overlay_style == 'solid_gradient' -%}
+              <span class="pf-hero__overlay pf-hero__overlay--gradient" aria-hidden="true"></span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="pf-hero__content">
+          {%- if section.settings.eyebrow_badge != blank -%}
+            <div class="pf-hero__badge">
+              {%- render 'pf-badge', label: section.settings.eyebrow_badge, variant: 'new' -%}
+            </div>
           {%- endif -%}
-          {%- if mobile_img != blank -%}
-            {{
-              mobile_img
-              | image_url: width: 900
-              | image_tag:
-                class: 'pf-hero__img pf-hero__img--mobile',
-                widths: '375, 550, 750, 900',
-                sizes: '100vw',
-                loading: 'eager',
-                fetchpriority: 'high',
-                alt: mobile_img.alt | default: section.settings.heading | escape
-            }}
+
+          {%- if show_heading -%}
+            {%- if section.settings.heading != blank -%}
+              <{{ heading_tag }} class="pf-hero__heading">
+                {{- section.settings.heading | escape -}}
+              </{{ heading_tag }}>
+            {%- elsif request.design_mode -%}
+              <{{ heading_tag }} class="pf-hero__heading pf-hero__heading--placeholder">
+                {{- shop.name | escape -}}
+              </{{ heading_tag }}>
+            {%- endif -%}
           {%- endif -%}
-          {%- if section.settings.overlay_opacity > 0 -%}
-            <span class="pf-hero__overlay" aria-hidden="true"></span>
+
+          {%- if show_desc and section.settings.description != blank -%}
+            <div class="pf-hero__description rte">
+              {{- section.settings.description -}}
+            </div>
+          {%- endif -%}
+
+          {%- if show_primary and section.settings.primary_cta_label != blank -%}
+            {%- assign render_primary = true -%}
+          {%- else -%}
+            {%- assign render_primary = false -%}
+          {%- endif -%}
+          {%- if show_secondary and section.settings.secondary_cta_label != blank -%}
+            {%- assign render_secondary = true -%}
+          {%- else -%}
+            {%- assign render_secondary = false -%}
+          {%- endif -%}
+
+          {%- if render_primary or render_secondary -%}
+            <div class="pf-hero__actions">
+              {%- if render_primary -%}
+                <a
+                  {% if section.settings.primary_cta_url != blank %}href="{{ section.settings.primary_cta_url }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                  class="pf-btn pf-btn--lg pf-hero__btn-primary"
+                >
+                  {{- section.settings.primary_cta_label | escape -}}
+                </a>
+              {%- endif -%}
+              {%- if render_secondary -%}
+                <a
+                  {% if section.settings.secondary_cta_url != blank %}href="{{ section.settings.secondary_cta_url }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                  class="pf-btn pf-btn--lg pf-hero__btn-secondary"
+                >
+                  {{- section.settings.secondary_cta_label | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
           {%- endif -%}
         </div>
-      {%- endif -%}
-
-      <div class="pf-hero__content{% if has_media and section.settings.overlay_opacity >= 30 %} pf-hero__content--on-dark{% endif %}">
-        {%- if section.settings.eyebrow_badge != blank -%}
-          <div class="pf-hero__badge">
-            {%- render 'pf-badge', label: section.settings.eyebrow_badge, variant: 'new' -%}
-          </div>
-        {%- endif -%}
-
-        {%- if section.settings.heading != blank -%}
-          <{{ heading_tag }} class="pf-hero__heading">
-            {{- section.settings.heading | escape -}}
-          </{{ heading_tag }}>
-        {%- elsif request.design_mode -%}
-          <{{ heading_tag }} class="pf-hero__heading pf-hero__heading--placeholder">
-            {{- shop.name | escape -}}
-          </{{ heading_tag }}>
-        {%- endif -%}
-
-        {%- if section.settings.description != blank -%}
-          <div class="pf-hero__description rte">
-            {{- section.settings.description -}}
-          </div>
-        {%- endif -%}
-
-        {%- if section.settings.primary_cta_label != blank or section.settings.secondary_cta_label != blank -%}
-          <div class="pf-hero__actions">
-            {%- if section.settings.primary_cta_label != blank -%}
-              {%- render 'pf-button',
-                label: section.settings.primary_cta_label,
-                href: section.settings.primary_cta_url,
-                variant: 'primary',
-                size: 'lg'
-              -%}
-            {%- endif -%}
-            {%- if section.settings.secondary_cta_label != blank -%}
-              {%- render 'pf-button',
-                label: section.settings.secondary_cta_label,
-                href: section.settings.secondary_cta_url,
-                variant: 'outline',
-                size: 'lg'
-              -%}
-            {%- endif -%}
-          </div>
-        {%- endif -%}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 {%- endif -%}
 
 {% schema %}
@@ -111,42 +168,19 @@
   "class": "pf-section-wrapper",
   "settings": [
     {
-      "type": "image_picker",
-      "id": "desktop_image",
-      "label": "Desktop image"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_image",
-      "label": "Mobile image (optional)"
-    },
-    {
-      "type": "select",
-      "id": "image_focal_point",
-      "label": "Image focal point",
-      "options": [
-        { "value": "center center", "label": "Center" },
-        { "value": "center top", "label": "Top" },
-        { "value": "center bottom", "label": "Bottom" },
-        { "value": "left center", "label": "Left" },
-        { "value": "right center", "label": "Right" }
-      ],
-      "default": "center center"
-    },
-    {
-      "type": "range",
-      "id": "overlay_opacity",
-      "min": 0,
-      "max": 80,
-      "step": 5,
-      "unit": "%",
-      "label": "Image overlay opacity",
-      "default": 0
+      "type": "header",
+      "content": "Content"
     },
     {
       "type": "text",
       "id": "eyebrow_badge",
       "label": "Eyebrow badge (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
     },
     {
       "type": "text",
@@ -164,9 +198,21 @@
       "default": "h1"
     },
     {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
       "type": "richtext",
       "id": "description",
       "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_primary_cta",
+      "label": "Show primary button",
+      "default": true
     },
     {
       "type": "text",
@@ -179,9 +225,15 @@
       "label": "Primary button link"
     },
     {
+      "type": "checkbox",
+      "id": "show_secondary_cta",
+      "label": "Show secondary button",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "secondary_cta_label",
-      "label": "Secondary button label (optional)"
+      "label": "Secondary button label"
     },
     {
       "type": "url",
@@ -189,32 +241,240 @@
       "label": "Secondary button link"
     },
     {
+      "type": "header",
+      "content": "Images & Overlay"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile background image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "image_focal_point",
+      "label": "Desktop image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_focal_point",
+      "label": "Mobile image focal point",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "left center", "label": "Left" },
+        { "value": "right center", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Cover (fill frame)" },
+        { "value": "contain", "label": "Contain (show full image)" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "label": "Overlay style",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "solid", "label": "Solid overlay" },
+        { "value": "gradient", "label": "Dark gradient overlay" },
+        { "value": "solid_gradient", "label": "Solid + dark gradient overlay" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 85,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 45
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "fallback_bg_color",
+      "label": "Fallback background color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description text color",
+      "default": "#E5E7EB"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_bg",
+      "label": "Primary button background",
+      "default": "#A3E635"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_text",
+      "label": "Primary button text",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_bg",
+      "label": "Secondary button background",
+      "default": "#1F2937"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_text",
+      "label": "Secondary button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Section color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Typography"
+    },
+    {
       "type": "select",
       "id": "content_alignment",
-      "label": "Text alignment",
+      "label": "Horizontal alignment",
       "options": [
-        { "value": "start", "label": "Start (RTL right / LTR left)" },
+        { "value": "start", "label": "Start (LTR left / RTL right)" },
         { "value": "center", "label": "Center" },
-        { "value": "end", "label": "End (RTL left / LTR right)" }
+        { "value": "end", "label": "End (LTR right / RTL left)" }
       ],
       "default": "start"
     },
     {
       "type": "select",
       "id": "content_position",
-      "label": "Vertical content position",
+      "label": "Vertical alignment",
       "options": [
         { "value": "start", "label": "Top" },
-        { "value": "center", "label": "Middle" },
+        { "value": "center", "label": "Center" },
         { "value": "end", "label": "Bottom" }
       ],
       "default": "center"
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "scheme-2"
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "label": "Max content width",
+      "default": 620
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop section height",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 280,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile section height",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_size",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop heading size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 22,
+      "max": 44,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "desktop_desc_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop description size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_desc_size",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile description size",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "min": 16,
+      "max": 80,
+      "step": 8,
+      "unit": "px",
+      "label": "Content padding",
+      "default": 48
     },
     {
       "type": "range",
@@ -223,7 +483,7 @@
       "max": 96,
       "step": 8,
       "unit": "px",
-      "label": "Top padding",
+      "label": "Top spacing",
       "default": 24
     },
     {
@@ -233,7 +493,7 @@
       "max": 96,
       "step": 8,
       "unit": "px",
-      "label": "Bottom padding",
+      "label": "Bottom spacing",
       "default": 24
     }
   ],

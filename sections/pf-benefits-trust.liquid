@@ -6,26 +6,50 @@
     endif
   endfor
 
-  assign show_section = true
+  assign show_section = section.settings.show_section
   if valid_benefit_count == 0 and section.settings.hide_when_empty and request.design_mode == false
     assign show_section = false
   endif
+  if request.design_mode and section.settings.show_section == false
+    assign show_section = false
+  endif
+
+  assign ben_style = '--pf-sec-pt: ' | append: section.settings.padding_top | append: 'px;'
+  assign ben_style = ben_style | append: ' --pf-sec-pb: ' | append: section.settings.padding_bottom | append: 'px;'
+  assign ben_style = ben_style | append: ' --pf-cols-desktop: ' | append: section.settings.columns_desktop | append: ';'
+  assign ben_style = ben_style | append: ' --pf-cols-mobile: ' | append: section.settings.columns_mobile | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-icon-color: ' | append: section.settings.icon_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-icon-bg: ' | append: section.settings.icon_bg_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-text-color: ' | append: section.settings.text_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-desc-color: ' | append: section.settings.desc_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-card-bg: ' | append: section.settings.card_bg_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-card-border: ' | append: section.settings.card_border_color | append: ';'
+  assign ben_style = ben_style | append: ' --pf-ben-card-radius: ' | append: section.settings.card_border_radius | append: 'px;'
+  assign ben_style = ben_style | append: ' --pf-ben-gap: ' | append: section.settings.card_spacing | append: 'px;'
 -%}
 
 {%- if show_section -%}
   <section
     id="pf-benefits-{{ section.id }}"
     class="pf-section pf-benefits color-{{ section.settings.color_scheme }}"
-    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-cols-desktop: {{ section.settings.columns_desktop }};"
+    style="{{ ben_style }}"
   >
     <div class="pf-container">
-      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+      {%- assign show_header = false -%}
+      {%- if section.settings.show_heading and section.settings.heading != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+      {%- if section.settings.show_description and section.settings.description != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+
+      {%- if show_header -%}
         <div class="pf-section-header">
           <div class="pf-section-header__text">
-            {%- if section.settings.heading != blank -%}
+            {%- if section.settings.show_heading and section.settings.heading != blank -%}
               <h2 class="pf-section-header__title">{{ section.settings.heading | escape }}</h2>
             {%- endif -%}
-            {%- if section.settings.description != blank -%}
+            {%- if section.settings.show_description and section.settings.description != blank -%}
               <p class="pf-section-header__desc">{{ section.settings.description | escape }}</p>
             {%- endif -%}
           </div>
@@ -68,14 +92,46 @@
   "max_blocks": 8,
   "settings": [
     {
+      "type": "header",
+      "content": "Visibility & Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading (optional)"
     },
     {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "description",
       "label": "Description (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_when_empty",
+      "label": "Hide section when no benefits are configured",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout & Cards"
     },
     {
       "type": "select",
@@ -107,16 +163,84 @@
       "default": 4
     },
     {
-      "type": "checkbox",
-      "id": "hide_when_empty",
-      "label": "Hide section when no benefits are configured",
-      "default": true
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_spacing",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Card gap",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon background color",
+      "default": "#F5F6F8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title text color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description text color",
+      "default": "#4B5563"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#E5E7EB"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
     },
     {
       "type": "range",

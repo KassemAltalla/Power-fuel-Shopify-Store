@@ -64,8 +64,19 @@
   endif
 -%}
 
+{%- liquid
+  assign fc_custom_style = ''
+  if section.settings.custom_bg_color != blank and section.settings.custom_bg_color != 'rgba(0,0,0,0)'
+    assign fc_custom_style = fc_custom_style | append: '--pf-fc-bg: ' | append: section.settings.custom_bg_color | append: ';'
+  endif
+  if section.settings.custom_text_color != blank and section.settings.custom_text_color != 'rgba(0,0,0,0)'
+    assign fc_custom_style = fc_custom_style | append: '--pf-fc-text: ' | append: section.settings.custom_text_color | append: ';'
+  endif
+-%}
+
 <div
-  class="color-{{ section.settings.color_scheme }} isolate gradient"
+  class="color-{{ section.settings.color_scheme }} isolate gradient{% if section.settings.show_compare_at_price == false %} pf-hide-compare-price{% endif %}{% if fc_custom_style != blank %} pf-fc-custom{% endif %}"
+  {% if fc_custom_style != blank %}style="{{ fc_custom_style }}"{% endif %}
 >
   <div
     class="collection{% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %} section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}"
@@ -199,13 +210,15 @@
     </slider-component>
 
     {%- if section.settings.show_view_all and more_in_collection -%}
+      {%- assign pf_view_all_default = 'sections.featured_collection.view_all' | t -%}
+      {%- assign pf_view_all_text = section.settings.view_all_label | default: pf_view_all_default -%}
       <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <a
           href="{{ section.settings.collection.url }}"
           class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
           aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
         >
-          {{ 'sections.featured_collection.view_all' | t }}
+          {{ pf_view_all_text | escape }}
         </a>
       </div>
     {%- endif -%}
@@ -340,6 +353,12 @@
       "info": "t:sections.featured-collection.settings.show_view_all.info"
     },
     {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Custom View All label (optional)",
+      "info": "Leave blank to use default localized label."
+    },
+    {
       "type": "select",
       "id": "view_all_style",
       "label": "t:sections.featured-collection.settings.view_all_style.label",
@@ -365,6 +384,16 @@
       "label": "t:sections.all.colors.label",
       "info": "t:sections.all.colors.has_cards_info",
       "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "custom_bg_color",
+      "label": "Custom background color (optional)"
+    },
+    {
+      "type": "color",
+      "id": "custom_text_color",
+      "label": "Custom text color (optional)"
     },
     {
       "type": "header",
@@ -448,6 +477,12 @@
       "default": false,
       "label": "t:sections.featured-collection.settings.show_rating.label",
       "info": "t:sections.featured-collection.settings.show_rating.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_at_price",
+      "default": true,
+      "label": "Show compare-at price"
     },
     {
       "type": "select",

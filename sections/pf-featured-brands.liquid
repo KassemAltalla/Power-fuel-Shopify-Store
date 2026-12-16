@@ -1,8 +1,10 @@
 {%- liquid
   assign valid_brand_count = 0
   for block in section.blocks
-    if block.settings.name != blank or block.settings.logo != blank
-      assign valid_brand_count = valid_brand_count | plus: 1
+    if block.settings.show_block != false
+      if block.settings.name != blank or block.settings.logo != blank
+        assign valid_brand_count = valid_brand_count | plus: 1
+      endif
     endif
   endfor
 
@@ -10,22 +12,46 @@
   if valid_brand_count == 0 and section.settings.hide_when_empty and request.design_mode == false
     assign show_section = false
   endif
+
+  assign brand_style = '--pf-sec-pt: ' | append: section.settings.padding_top | append: 'px;'
+  assign brand_style = brand_style | append: ' --pf-sec-pb: ' | append: section.settings.padding_bottom | append: 'px;'
+  assign brand_style = brand_style | append: ' --pf-cols-desktop: ' | append: section.settings.columns_desktop | append: ';'
+  assign brand_style = brand_style | append: ' --pf-cols-mobile: ' | append: section.settings.columns_mobile | append: ';'
+  assign brand_style = brand_style | append: ' --pf-brand-logo-h: ' | append: section.settings.logo_max_height | append: 'px;'
+  assign brand_style = brand_style | append: ' --pf-brand-logo-fit: ' | append: section.settings.logo_fit | append: ';'
+  assign brand_style = brand_style | append: ' --pf-brand-card-bg: ' | append: section.settings.logo_bg_color | append: ';'
+  assign brand_style = brand_style | append: ' --pf-brand-card-border: ' | append: section.settings.card_border_color | append: ';'
+  assign brand_style = brand_style | append: ' --pf-brand-card-radius: ' | append: section.settings.card_border_radius | append: 'px;'
+  if section.settings.section_bg_color != blank and section.settings.section_bg_color != 'rgba(0,0,0,0)'
+    assign brand_style = brand_style | append: ' --pf-brand-sec-bg: ' | append: section.settings.section_bg_color | append: ';'
+  endif
+  if section.settings.text_color != blank and section.settings.text_color != 'rgba(0,0,0,0)'
+    assign brand_style = brand_style | append: ' --pf-brand-text-color: ' | append: section.settings.text_color | append: ';'
+  endif
 -%}
 
 {%- if show_section -%}
   <section
     id="pf-brands-{{ section.id }}"
     class="pf-section pf-brands color-{{ section.settings.color_scheme }}"
-    style="--pf-sec-pt: {{ section.settings.padding_top }}px; --pf-sec-pb: {{ section.settings.padding_bottom }}px; --pf-cols-desktop: {{ section.settings.columns_desktop }};"
+    style="{{ brand_style }}"
   >
     <div class="pf-container">
-      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+      {%- assign show_header = false -%}
+      {%- if section.settings.show_heading and section.settings.heading != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+      {%- if section.settings.show_description and section.settings.description != blank -%}
+        {%- assign show_header = true -%}
+      {%- endif -%}
+
+      {%- if show_header -%}
         <div class="pf-section-header">
           <div class="pf-section-header__text">
-            {%- if section.settings.heading != blank -%}
+            {%- if section.settings.show_heading and section.settings.heading != blank -%}
               <h2 class="pf-section-header__title">{{ section.settings.heading | escape }}</h2>
             {%- endif -%}
-            {%- if section.settings.description != blank -%}
+            {%- if section.settings.show_description and section.settings.description != blank -%}
               <p class="pf-section-header__desc">{{ section.settings.description | escape }}</p>
             {%- endif -%}
           </div>
@@ -35,37 +61,39 @@
       {%- if valid_brand_count > 0 -%}
         <ul class="pf-grid pf-brands__grid" role="list">
           {%- for block in section.blocks -%}
-            {%- if block.settings.name != blank or block.settings.logo != blank -%}
-              <li class="pf-brands__item" {{ block.shopify_attributes }}>
-                {%- if block.settings.url != blank -%}
-                  <a
-                    href="{{ block.settings.url }}"
-                    class="pf-brand-card"
-                    {% if block.settings.name != blank %}aria-label="{{ block.settings.name | escape }}"{% endif %}
-                  >
-                {%- else -%}
-                  <div class="pf-brand-card pf-brand-card--static">
-                {%- endif -%}
-                  {%- if block.settings.logo != blank -%}
-                    {{
-                      block.settings.logo
-                      | image_url: width: 320
-                      | image_tag:
-                        class: 'pf-brand-card__logo',
-                        widths: '120, 200, 320',
-                        sizes: '(min-width: 990px) 180px, 40vw',
-                        loading: 'lazy',
-                        alt: block.settings.logo.alt | default: block.settings.name | escape
-                    }}
-                  {%- elsif block.settings.name != blank -%}
-                    <span class="pf-brand-card__name pf-latin">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.show_block != false -%}
+              {%- if block.settings.name != blank or block.settings.logo != blank -%}
+                <li class="pf-brands__item" {{ block.shopify_attributes }}>
+                  {%- if block.settings.url != blank -%}
+                    <a
+                      href="{{ block.settings.url }}"
+                      class="pf-brand-card"
+                      {% if block.settings.name != blank %}aria-label="{{ block.settings.name | escape }}"{% endif %}
+                    >
+                  {%- else -%}
+                    <div class="pf-brand-card pf-brand-card--static">
                   {%- endif -%}
-                {%- if block.settings.url != blank -%}
-                  </a>
-                {%- else -%}
-                  </div>
-                {%- endif -%}
-              </li>
+                    {%- if block.settings.logo != blank -%}
+                      {{
+                        block.settings.logo
+                        | image_url: width: 320
+                        | image_tag:
+                          class: 'pf-brand-card__logo',
+                          widths: '120, 200, 320',
+                          sizes: '(min-width: 990px) 180px, 40vw',
+                          loading: 'lazy',
+                          alt: block.settings.logo.alt | default: block.settings.name | escape
+                      }}
+                    {%- elsif block.settings.name != blank -%}
+                      <span class="pf-brand-card__name pf-latin">{{ block.settings.name | escape }}</span>
+                    {%- endif -%}
+                  {%- if block.settings.url != blank -%}
+                    </a>
+                  {%- else -%}
+                    </div>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
             {%- endif -%}
           {%- endfor -%}
         </ul>
@@ -86,14 +114,40 @@
   "max_blocks": 12,
   "settings": [
     {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading"
     },
     {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "description",
       "label": "Description (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_when_empty",
+      "label": "Hide section when no brands are configured",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout & Logo Sizing"
     },
     {
       "type": "range",
@@ -105,16 +159,81 @@
       "default": 6
     },
     {
-      "type": "checkbox",
-      "id": "hide_when_empty",
-      "label": "Hide section when no brands are configured",
-      "default": true
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_height",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Logo max height",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "logo_fit",
+      "label": "Logo image fit",
+      "options": [
+        { "value": "contain", "label": "Contain (show full logo)" },
+        { "value": "cover", "label": "Cover (fill container)" }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Colors"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-2"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section background (optional)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Section text color (optional)"
+    },
+    {
+      "type": "color",
+      "id": "logo_bg_color",
+      "label": "Logo card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#E5E7EB"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
     },
     {
       "type": "range",
@@ -142,6 +261,12 @@
       "type": "brand",
       "name": "Brand",
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_block",
+          "label": "Show brand",
+          "default": true
+        },
         {
           "type": "text",
           "id": "name",
