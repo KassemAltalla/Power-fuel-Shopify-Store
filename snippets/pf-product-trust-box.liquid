@@ -1,0 +1,157 @@
+{%- doc -%}
+  Renders the configurable POWER FUEL Product Trust Box inside main-product.
+  Consumes the `pf_trust_box` container block and repeatable `pf_trust_item` blocks
+  in merchant-defined order. Falls back to locale-aware Arabic/English defaults
+  when default slot items have blank custom text.
+
+  @param {object} block - The `pf_trust_box` block object.
+  @param {object} section - The parent `main-product` section object.
+{%- enddoc -%}
+
+{%- if block.settings.enable_trust_box -%}
+  {%- liquid
+    assign is_ar = false
+    assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+    if locale_prefix == 'ar'
+      assign is_ar = true
+    endif
+
+    assign box_heading = block.settings.heading
+    if box_heading == blank
+      if is_ar
+        assign box_heading = 'تسوّق بثقة'
+      else
+        assign box_heading = 'Shop with Confidence'
+      endif
+    endif
+
+    assign max_items = block.settings.max_items | default: 4
+    assign rendered_count = 0
+
+    assign trust_style = '--pf-trust-bg: ' | append: block.settings.bg_color | append: ';'
+    assign trust_style = trust_style | append: ' --pf-trust-border: ' | append: block.settings.border_color | append: ';'
+    assign trust_style = trust_style | append: ' --pf-trust-text: ' | append: block.settings.text_color | append: ';'
+    assign trust_style = trust_style | append: ' --pf-trust-desc: ' | append: block.settings.desc_color | append: ';'
+    assign trust_style = trust_style | append: ' --pf-trust-icon: ' | append: block.settings.icon_color | append: ';'
+    assign trust_style = trust_style | append: ' --pf-trust-radius: ' | append: block.settings.border_radius | append: 'px;'
+    assign trust_style = trust_style | append: ' --pf-trust-pad: ' | append: block.settings.padding | append: 'px;'
+    assign trust_style = trust_style | append: ' --pf-trust-mt: ' | append: block.settings.margin_top | append: 'px;'
+    assign trust_style = trust_style | append: ' --pf-trust-mb: ' | append: block.settings.margin_bottom | append: 'px;'
+
+    assign has_visible_items = false
+    for item_block in section.blocks
+      if item_block.type == 'pf_trust_item' and item_block.settings.show_item != false
+        if item_block.settings.title != blank or item_block.settings.description != blank or item_block.settings.default_slot != 'none'
+          assign has_visible_items = true
+          break
+        endif
+      endif
+    endfor
+  -%}
+
+  {%- if has_visible_items or request.design_mode -%}
+    <aside
+      class="pf-trust-box pf-trust-box--{{ block.settings.layout | default: 'stacked' }} quick-add-hidden"
+      style="{{ trust_style }}"
+      aria-labelledby="pf-trust-heading-{{ block.id }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if block.settings.show_heading and box_heading != blank -%}
+        <h2 id="pf-trust-heading-{{ block.id }}" class="pf-trust-box__heading">
+          {{ box_heading | escape }}
+        </h2>
+      {%- endif -%}
+
+      {%- if has_visible_items -%}
+        <ul class="pf-trust-box__list" role="list">
+          {%- for item_block in section.blocks -%}
+            {%- if item_block.type == 'pf_trust_item' and item_block.settings.show_item != false and rendered_count < max_items -%}
+              {%- liquid
+                assign slot = item_block.settings.default_slot | default: 'none'
+                assign item_title = item_block.settings.title
+                assign item_desc = item_block.settings.description
+
+                if item_title == blank
+                  case slot
+                    when '1'
+                      if is_ar
+                        assign item_title = 'دفع آمن عبر Shopify'
+                      else
+                        assign item_title = 'Secure Shopify Checkout'
+                      endif
+                    when '2'
+                      if is_ar
+                        assign item_title = 'معلومات واضحة عن المنتج'
+                      else
+                        assign item_title = 'Clear Product Information'
+                      endif
+                    when '3'
+                      if is_ar
+                        assign item_title = 'نحن هنا لمساعدتك'
+                      else
+                        assign item_title = "We're Here to Help"
+                      endif
+                  endcase
+                endif
+
+                if item_desc == blank
+                  case slot
+                    when '1'
+                      if is_ar
+                        assign item_desc = 'أكمل طلبك من خلال صفحة الدفع الآمنة.'
+                      else
+                        assign item_desc = "Complete your order through Shopify's secure checkout."
+                      endif
+                    when '2'
+                      if is_ar
+                        assign item_desc = 'راجع المكونات وطريقة الاستخدام والتحذيرات المتاحة قبل الشراء.'
+                      else
+                        assign item_desc = 'Review available ingredients, usage instructions, and warnings before purchasing.'
+                      endif
+                    when '3'
+                      if is_ar
+                        assign item_desc = 'تواصل مع فريق الدعم إذا كانت لديك أسئلة قبل الطلب.'
+                      else
+                        assign item_desc = 'Contact our support team if you have questions before ordering.'
+                      endif
+                  endcase
+                endif
+
+                assign item_icon = item_block.settings.icon
+                if item_icon == 'none'
+                  assign item_icon = ''
+                endif
+              -%}
+
+              {%- if item_title != blank or item_desc != blank -%}
+                {%- assign rendered_count = rendered_count | plus: 1 -%}
+                <li class="pf-trust-box__item" {{ item_block.shopify_attributes }}>
+                  {%- if item_icon != blank -%}
+                    <div class="pf-trust-box__icon">
+                      {%- render 'pf-icon', name: item_icon, size: 'md' -%}
+                    </div>
+                  {%- endif -%}
+                  <div class="pf-trust-box__body">
+                    {%- if item_title != blank -%}
+                      <p class="pf-trust-box__title">{{ item_title | escape }}</p>
+                    {%- endif -%}
+                    {%- if item_desc != blank -%}
+                      <p class="pf-trust-box__desc">{{ item_desc | escape }}</p>
+                    {%- endif -%}
+                    {%- if item_block.settings.link_label != blank and item_block.settings.link_url != blank -%}
+                      <a href="{{ item_block.settings.link_url }}" class="pf-trust-box__link">
+                        {{ item_block.settings.link_label | escape }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- elsif request.design_mode -%}
+        <p class="pf-trust-box__empty">Add "PF Trust Item" blocks to populate this box.</p>
+      {%- endif -%}
+    </aside>
+  {%- endif -%}
+{%- endif -%}

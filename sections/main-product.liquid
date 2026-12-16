@@ -496,6 +496,10 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                {%- when 'pf_trust_box' -%}
+                  {%- render 'pf-product-trust-box', block: block, section: section -%}
+                {%- when 'pf_trust_item' -%}
+                  {%- comment -%}Rendered inside pf_trust_box in merchant-defined block order{%- endcomment -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
@@ -2146,6 +2150,182 @@
           "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.default",
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        }
+      ]
+    },
+    {
+      "type": "pf_trust_box",
+      "name": "PF Trust Box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_trust_box",
+          "label": "Enable trust box",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_heading",
+          "label": "Show heading",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading (blank uses AR/EN default)"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Layout style",
+          "options": [
+            { "value": "stacked", "label": "Stacked list" },
+            { "value": "compact", "label": "Compact list" }
+          ],
+          "default": "stacked"
+        },
+        {
+          "type": "range",
+          "id": "max_items",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "label": "Maximum items to show",
+          "default": 4
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "#F9FAFB"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border color",
+          "default": "#E5E7EB"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Heading and title color",
+          "default": "#111827"
+        },
+        {
+          "type": "color",
+          "id": "desc_color",
+          "label": "Description color",
+          "default": "#4B5563"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon accent color",
+          "default": "#15803D"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "min": 12,
+          "max": 28,
+          "step": 2,
+          "unit": "px",
+          "label": "Internal padding",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 32,
+          "step": 4,
+          "unit": "px",
+          "label": "Top spacing",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 32,
+          "step": 4,
+          "unit": "px",
+          "label": "Bottom spacing",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "pf_trust_item",
+      "name": "PF Trust Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_item",
+          "label": "Show item",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "default_slot",
+          "label": "Bilingual default preset",
+          "options": [
+            { "value": "none", "label": "Custom text only" },
+            { "value": "1", "label": "Default 1: Secure Checkout" },
+            { "value": "2", "label": "Default 2: Clear Product Info" },
+            { "value": "3", "label": "Default 3: Support Assistance" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield-check", "label": "Shield check" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "clipboard-list", "label": "Clipboard list" },
+            { "value": "headset", "label": "Support headset" },
+            { "value": "checkmark", "label": "Checkmark" },
+            { "value": "info", "label": "Info" },
+            { "value": "star", "label": "Star" },
+            { "value": "box", "label": "Package box" },
+            { "value": "chat-bubble", "label": "Chat bubble" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "shield-check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (overrides preset)"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description (overrides preset)"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Optional link label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Optional link URL"
         }
       ]
     }

@@ -54,6 +54,61 @@
             "show_gift_card_recipient": true
           }
         },
+        "pf_trust_box": {
+          "type": "pf_trust_box",
+          "settings": {
+            "enable_trust_box": true,
+            "show_heading": true,
+            "heading": "",
+            "layout": "stacked",
+            "max_items": 4,
+            "bg_color": "#F9FAFB",
+            "border_color": "#E5E7EB",
+            "text_color": "#111827",
+            "desc_color": "#4B5563",
+            "icon_color": "#15803D",
+            "border_radius": 12,
+            "padding": 16,
+            "margin_top": 16,
+            "margin_bottom": 16
+          }
+        },
+        "pf_trust_item_1": {
+          "type": "pf_trust_item",
+          "settings": {
+            "show_item": true,
+            "default_slot": "1",
+            "icon": "shield-check",
+            "title": "",
+            "description": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "pf_trust_item_2": {
+          "type": "pf_trust_item",
+          "settings": {
+            "show_item": true,
+            "default_slot": "2",
+            "icon": "clipboard-list",
+            "title": "",
+            "description": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "pf_trust_item_3": {
+          "type": "pf_trust_item",
+          "settings": {
+            "show_item": true,
+            "default_slot": "3",
+            "icon": "headset",
+            "title": "",
+            "description": "",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
         "description": {
           "type": "description",
           "settings": {}
@@ -88,6 +143,10 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "pf_trust_box",
+        "pf_trust_item_1",
+        "pf_trust_item_2",
+        "pf_trust_item_3",
         "description",
         "complementary",
         "share"
@@ -119,6 +178,84 @@
         "padding_bottom": 48
       }
     },
+    "pf-product-faq": {
+      "type": "pf-product-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "show_block": true,
+            "default_slot": "1",
+            "question": "",
+            "answer": ""
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "show_block": true,
+            "default_slot": "2",
+            "question": "",
+            "answer": ""
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "show_block": true,
+            "default_slot": "3",
+            "question": "",
+            "answer": ""
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "show_block": true,
+            "default_slot": "4",
+            "question": "",
+            "answer": ""
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "show_block": true,
+            "default_slot": "5",
+            "question": "",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "show_heading": true,
+        "heading": "",
+        "description": "",
+        "open_first": true,
+        "allow_multiple": false,
+        "max_width": 880,
+        "border_radius": 12,
+        "item_spacing": 12,
+        "color_scheme": "scheme-1",
+        "bg_color": "#FFFFFF",
+        "heading_color": "#111827",
+        "question_color": "#111827",
+        "answer_color": "#4B5563",
+        "divider_color": "#E5E7EB",
+        "icon_color": "#111827",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -145,6 +282,7 @@
   "order": [
     "main",
     "pf-product-details",
+    "pf-product-faq",
     "related-products",
     "disclosures"
   ]

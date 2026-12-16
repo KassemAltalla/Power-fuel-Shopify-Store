@@ -1,0 +1,479 @@
+{{ 'pf-product-faq.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign is_ar = false
+  assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+  if locale_prefix == 'ar'
+    assign is_ar = true
+  endif
+
+  assign faq_heading = section.settings.heading
+  if faq_heading == blank
+    if is_ar
+      assign faq_heading = 'الأسئلة الشائعة حول المنتج'
+    else
+      assign faq_heading = 'Frequently Asked Questions'
+    endif
+  endif
+
+  assign visible_faq_count = 0
+  for block in section.blocks
+    if block.settings.show_block != false
+      if block.settings.question != blank or block.settings.default_slot != 'none'
+        assign visible_faq_count = visible_faq_count | plus: 1
+      endif
+    endif
+  endfor
+
+  assign faq_style = '--pf-faq-pt-d: ' | append: section.settings.padding_top_desktop | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-pb-d: ' | append: section.settings.padding_bottom_desktop | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-pt-m: ' | append: section.settings.padding_top_mobile | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-pb-m: ' | append: section.settings.padding_bottom_mobile | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-max-w: ' | append: section.settings.max_width | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-radius: ' | append: section.settings.border_radius | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-gap: ' | append: section.settings.item_spacing | append: 'px;'
+  assign faq_style = faq_style | append: ' --pf-faq-bg: ' | append: section.settings.bg_color | append: ';'
+  assign faq_style = faq_style | append: ' --pf-faq-heading-color: ' | append: section.settings.heading_color | append: ';'
+  assign faq_style = faq_style | append: ' --pf-faq-q-color: ' | append: section.settings.question_color | append: ';'
+  assign faq_style = faq_style | append: ' --pf-faq-a-color: ' | append: section.settings.answer_color | append: ';'
+  assign faq_style = faq_style | append: ' --pf-faq-divider: ' | append: section.settings.divider_color | append: ';'
+  assign faq_style = faq_style | append: ' --pf-faq-icon-color: ' | append: section.settings.icon_color | append: ';'
+-%}
+
+{%- if visible_faq_count > 0 or request.design_mode -%}
+  <section
+    id="pf-product-faq-{{ section.id }}"
+    class="pf-product-faq color-{{ section.settings.color_scheme }}"
+    style="{{ faq_style }}"
+    aria-labelledby="pf-faq-title-{{ section.id }}"
+  >
+    <div class="pf-container">
+      <div class="pf-faq__inner">
+        {%- if section.settings.show_heading and faq_heading != blank -%}
+          <div class="pf-faq__header">
+            <h2 id="pf-faq-title-{{ section.id }}" class="pf-faq__heading">
+              {{ faq_heading | escape }}
+            </h2>
+            {%- if section.settings.description != blank -%}
+              <p class="pf-faq__description">{{ section.settings.description | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- elsif section.settings.description != blank -%}
+          <div class="pf-faq__header">
+            <p class="pf-faq__description">{{ section.settings.description | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if visible_faq_count > 0 -%}
+          <pf-faq-accordion
+            class="pf-faq__list"
+            data-allow-multiple="{{ section.settings.allow_multiple }}"
+          >
+            {%- assign rendered_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.show_block != false -%}
+                {%- liquid
+                  assign slot = block.settings.default_slot | default: 'none'
+                  assign q_text = block.settings.question
+                  assign a_html = block.settings.answer
+
+                  if q_text == blank
+                    case slot
+                      when '1'
+                        if is_ar
+                          assign q_text = 'كيف أعرف أن هذا المنتج مناسب لاحتياجاتي؟'
+                        else
+                          assign q_text = 'How do I know if this product suits my needs?'
+                        endif
+                      when '2'
+                        if is_ar
+                          assign q_text = 'كيف أستخدم هذا المنتج؟'
+                        else
+                          assign q_text = 'How should I use this product?'
+                        endif
+                      when '3'
+                        if is_ar
+                          assign q_text = 'هل يمكنني استخدامه مع مكملات غذائية أخرى؟'
+                        else
+                          assign q_text = 'Can I use this product with other supplements?'
+                        endif
+                      when '4'
+                        if is_ar
+                          assign q_text = 'هل المكملات الغذائية بديل عن النظام الغذائي المتوازن؟'
+                        else
+                          assign q_text = 'Are dietary supplements a replacement for a balanced diet?'
+                        endif
+                      when '5'
+                        if is_ar
+                          assign q_text = 'كيف أحافظ على جودة المنتج؟'
+                        else
+                          assign q_text = 'How should I store the product?'
+                        endif
+                    endcase
+                  endif
+
+                  assign default_answer_text = ''
+                  if a_html == blank
+                    case slot
+                      when '1'
+                        if is_ar
+                          assign default_answer_text = 'راجع وصف المنتج والمكونات وحقائق المكمل الغذائي والحساسية والتحذيرات الموضحة في الصفحة. إذا لم تكن المعلومات كافية، تواصل مع فريق الدعم أو استشر مختصاً مؤهلاً قبل الاستخدام.'
+                        else
+                          assign default_answer_text = 'Review the product description, ingredients, supplement facts, allergen information, and warnings shown on the product page. If you need further information, contact our support team or consult a qualified professional before use.'
+                        endif
+                      when '2'
+                        if is_ar
+                          assign default_answer_text = 'اتبع تعليمات الاستخدام والجرعة الموضحة على العبوة الأصلية. لا تتجاوز الكمية الموصى بها من الشركة المصنعة.'
+                        else
+                          assign default_answer_text = "Follow the usage instructions and serving directions printed on the original product packaging. Do not exceed the manufacturer's recommended amount."
+                        endif
+                      when '3'
+                        if is_ar
+                          assign default_answer_text = 'تحقق من المكونات لتجنب تكرار العناصر الغذائية أو المكونات الفعالة. عند استخدام أدوية أو مكملات متعددة، استشر مختصاً صحياً قبل الجمع بينها.'
+                        else
+                          assign default_answer_text = 'Review the ingredients to avoid duplicating nutrients or active ingredients. If you take medications or multiple supplements, consult a qualified healthcare professional before combining them.'
+                        endif
+                      when '4'
+                        if is_ar
+                          assign default_answer_text = 'لا. المكملات الغذائية مخصصة لتكملة النظام الغذائي، ولا ينبغي اعتبارها بديلاً عن التغذية المتوازنة ونمط الحياة الصحي.'
+                        else
+                          assign default_answer_text = 'No. Dietary supplements are intended to complement a diet and should not be considered a replacement for balanced nutrition and a healthy lifestyle.'
+                        endif
+                      when '5'
+                        if is_ar
+                          assign default_answer_text = 'اتبع تعليمات التخزين الموجودة على العبوة، واحرص على إغلاقها جيداً بعد الاستخدام.'
+                        else
+                          assign default_answer_text = 'Follow the storage instructions on the product packaging and ensure the container is properly closed after use.'
+                        endif
+                    endcase
+                  endif
+                  assign has_answer = false
+                  if a_html != blank or default_answer_text != blank
+                    assign has_answer = true
+                  endif
+                -%}
+
+                {%- if q_text != blank and has_answer -%}
+                  {%- assign rendered_index = rendered_index | plus: 1 -%}
+                  {%- assign is_open = false -%}
+                  {%- if section.settings.open_first and rendered_index == 1 -%}
+                    {%- assign is_open = true -%}
+                  {%- endif -%}
+                  <div class="pf-faq__item" {{ block.shopify_attributes }}>
+                    <h3 class="pf-faq__question-heading">
+                      <button
+                        type="button"
+                        id="pf-faq-btn-{{ section.id }}-{{ block.id }}"
+                        class="pf-faq__trigger"
+                        aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+                        aria-controls="pf-faq-panel-{{ section.id }}-{{ block.id }}"
+                      >
+                        <span class="pf-faq__question-text">{{ q_text | escape }}</span>
+                        <span class="pf-faq__icon" aria-hidden="true">
+                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        </span>
+                      </button>
+                    </h3>
+                    <div
+                      id="pf-faq-panel-{{ section.id }}-{{ block.id }}"
+                      class="pf-faq__panel"
+                      role="region"
+                      aria-labelledby="pf-faq-btn-{{ section.id }}-{{ block.id }}"
+                      {% unless is_open %}hidden{% endunless %}
+                    >
+                      <div class="pf-faq__answer rte">
+                        {%- if a_html != blank -%}
+                          {{ a_html }}
+                        {%- else -%}
+                          <p>{{ default_answer_text | escape }}</p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </pf-faq-accordion>
+        {%- elsif request.design_mode -%}
+          <div class="pf-faq__empty">
+            Add "FAQ Item" blocks to display product questions and answers.
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    if (!customElements.get('pf-faq-accordion')) {
+      customElements.define(
+        'pf-faq-accordion',
+        class PfFaqAccordion extends HTMLElement {
+          connectedCallback() {
+            this.allowMultiple = this.dataset.allowMultiple === 'true';
+            this.triggers = Array.from(this.querySelectorAll('.pf-faq__trigger'));
+            this.triggers.forEach((btn, idx) => {
+              btn.addEventListener('click', () => this.toggle(btn));
+              btn.addEventListener('keydown', (e) => this.onKeydown(e, idx));
+            });
+          }
+
+          toggle(btn) {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            const panelId = btn.getAttribute('aria-controls');
+            const panel = panelId ? this.querySelector('#' + CSS.escape(panelId)) : null;
+            if (!panel) return;
+
+            if (!expanded && !this.allowMultiple) {
+              this.triggers.forEach((other) => {
+                if (other !== btn && other.getAttribute('aria-expanded') === 'true') {
+                  other.setAttribute('aria-expanded', 'false');
+                  const otherId = other.getAttribute('aria-controls');
+                  const otherPanel = otherId ? this.querySelector('#' + CSS.escape(otherId)) : null;
+                  if (otherPanel) otherPanel.hidden = true;
+                }
+              });
+            }
+
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            panel.hidden = expanded;
+          }
+
+          onKeydown(e, idx) {
+            const count = this.triggers.length;
+            if (!count) return;
+            let nextIdx = null;
+            if (e.key === 'ArrowDown') nextIdx = (idx + 1) % count;
+            else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + count) % count;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = count - 1;
+            if (nextIdx !== null) {
+              e.preventDefault();
+              this.triggers[nextIdx].focus();
+            }
+          }
+        }
+      );
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PF Product FAQ",
+  "tag": "div",
+  "class": "pf-section-wrapper",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show section heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (blank uses AR/EN default)"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Accordion Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first FAQ item by default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_multiple",
+      "label": "Allow multiple items open at once",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 640,
+      "max": 1280,
+      "step": 40,
+      "unit": "px",
+      "label": "Content max width",
+      "default": 880
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Item border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "item_spacing",
+      "min": 0,
+      "max": 24,
+      "step": 4,
+      "unit": "px",
+      "label": "Space between items",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Section heading color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question text color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer text color",
+      "default": "#4B5563"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Border and divider color",
+      "default": "#E5E7EB"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Accordion icon color",
+      "default": "#111827"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 64,
+      "step": 8,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 64,
+      "step": 8,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_block",
+          "label": "Show FAQ item",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "default_slot",
+          "label": "Bilingual default preset",
+          "options": [
+            { "value": "none", "label": "Custom Q&A only" },
+            { "value": "1", "label": "Default 1: Product suitability" },
+            { "value": "2", "label": "Default 2: Usage instructions" },
+            { "value": "3", "label": "Default 3: Combining supplements" },
+            { "value": "4", "label": "Default 4: Balanced diet" },
+            { "value": "5", "label": "Default 5: Product storage" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question (overrides preset)"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer (overrides preset)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PF Product FAQ",
+      "blocks": [
+        { "type": "faq_item", "settings": { "default_slot": "1" } },
+        { "type": "faq_item", "settings": { "default_slot": "2" } },
+        { "type": "faq_item", "settings": { "default_slot": "3" } },
+        { "type": "faq_item", "settings": { "default_slot": "4" } },
+        { "type": "faq_item", "settings": { "default_slot": "5" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
