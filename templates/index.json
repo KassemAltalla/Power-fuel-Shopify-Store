@@ -257,16 +257,17 @@
         "secondary_cta_label": "",
         "secondary_cta_url": "",
         "desktop_image": "shopify://shop_images/Gemini_Generated_Image_a3259069990e4526.jpg",
+        "mobile_image": "shopify://shop_images/Gemini_Generated_Image_4a9cf8e5efca795e.jpg",
         "desktop_image_focal_point": "center center",
         "mobile_image_focal_point": "center center",
         "overlay_color": "#111827",
-        "overlay_opacity": 0,
+        "overlay_opacity": 30,
         "content_alignment": "start",
         "content_position": "center",
         "content_max_width": 640,
         "desktop_height": 320,
         "mobile_height": 260,
-        "text_tone": "dark",
+        "text_tone": "light",
         "heading_color": "",
         "description_color": "",
         "primary_btn_bg": "#a3e635",
@@ -351,7 +352,7 @@
           "type": "review",
           "settings": {
             "customer_name": "Ahmad",
-            "review_text": "Very Good",
+            "review_text": "Great experience overall! The products are high quality, prices are reasonable, and delivery was faster than expected. Definitely my go-to store for fitness supplements and gym essentials.",
             "rating": 5,
             "product": "",
             "product_name": ""
@@ -360,9 +361,9 @@
         "review_FbpL4V": {
           "type": "review",
           "settings": {
-            "customer_name": "",
-            "review_text": "",
-            "rating": 0,
+            "customer_name": "Ali",
+            "review_text": "I found everything I needed in one place. Great selection of supplements and workout equipment, easy shopping experience, and excellent product quality. Highly recommended!",
+            "rating": 5,
             "product": "",
             "product_name": ""
           }
@@ -370,19 +371,9 @@
         "review_3Cg4ti": {
           "type": "review",
           "settings": {
-            "customer_name": "",
-            "review_text": "",
-            "rating": 0,
-            "product": "",
-            "product_name": ""
-          }
-        },
-        "review_7F7Ldf": {
-          "type": "review",
-          "settings": {
-            "customer_name": "",
-            "review_text": "",
-            "rating": 0,
+            "customer_name": "Omar",
+            "review_text": "Really impressed with the quality and variety of products. The ordering process was smooth, and everything arrived in great condition. I'll definitely be shopping here again!",
+            "rating": 5,
             "product": "",
             "product_name": ""
           }
@@ -391,8 +382,7 @@
       "block_order": [
         "review_Ft844k",
         "review_FbpL4V",
-        "review_3Cg4ti",
-        "review_7F7Ldf"
+        "review_3Cg4ti"
       ],
       "settings": {
         "show_section": true,
