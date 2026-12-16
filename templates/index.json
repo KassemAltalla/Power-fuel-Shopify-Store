@@ -12,6 +12,7 @@
     "pf-hero-banner": {
       "type": "pf-hero-banner",
       "settings": {
+        "desktop_image": "shopify://shop_images/Gemini_Generated_Image_3970f7b377834647.jpg",
         "image_focal_point": "center center",
         "overlay_opacity": 0,
         "eyebrow_badge": "Sports Nutrition & Fitness Essentials",
