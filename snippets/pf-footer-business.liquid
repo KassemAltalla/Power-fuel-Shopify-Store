@@ -1,0 +1,97 @@
+{%- doc -%}
+  Renders the merchant-configurable POWER FUEL footer Business Registration
+  and VAT Information block. Hides empty fields automatically.
+
+  @param {object} block - The `pf_business_info` footer block.
+{%- enddoc -%}
+
+{%- if block.settings.enable_business_info -%}
+  {%- liquid
+    assign is_ar = false
+    assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+    if locale_prefix == 'ar'
+      assign is_ar = true
+    endif
+
+    assign biz_name = block.settings.business_name | strip
+    assign show_name = false
+    if block.settings.show_business_name and biz_name != blank
+      assign show_name = true
+    endif
+
+    assign biz_intro = block.settings.intro_text | strip
+
+    assign cr_num = block.settings.cr_number | strip
+    assign show_cr = false
+    if block.settings.show_cr and cr_num != blank
+      assign show_cr = true
+    endif
+    assign cr_label = block.settings.cr_label | strip
+    if cr_label == blank
+      if is_ar
+        assign cr_label = 'السجل التجاري'
+      else
+        assign cr_label = 'Commercial Registration'
+      endif
+    endif
+
+    assign vat_num = block.settings.vat_number | strip
+    assign show_vat = false
+    if block.settings.show_vat and vat_num != blank
+      assign show_vat = true
+    endif
+    assign vat_label = block.settings.vat_label | strip
+    if vat_label == blank
+      if is_ar
+        assign vat_label = 'الرقم الضريبي'
+      else
+        assign vat_label = 'VAT Number'
+      endif
+    endif
+
+    assign has_any_biz = false
+    if show_name or biz_intro != blank or show_cr or show_vat
+      assign has_any_biz = true
+    endif
+
+    assign biz_style = '--pf-biz-text: ' | append: block.settings.text_color | append: ';'
+    assign biz_style = biz_style | append: ' --pf-biz-label: ' | append: block.settings.label_color | append: ';'
+    assign biz_style = biz_style | append: ' --pf-biz-size: ' | append: block.settings.font_size | append: 'px;'
+    assign biz_style = biz_style | append: ' --pf-biz-pad-y: ' | append: block.settings.vertical_spacing | append: 'px;'
+  -%}
+
+  {%- if has_any_biz or request.design_mode -%}
+    <div
+      class="pf-footer-business pf-footer-business--align-{{ block.settings.alignment }}"
+      style="{{ biz_style }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if show_name -%}
+        <p class="pf-footer-business__name pf-latin">{{ biz_name | escape }}</p>
+      {%- endif -%}
+
+      {%- if biz_intro != blank -%}
+        <p class="pf-footer-business__intro">{{ biz_intro | escape }}</p>
+      {%- endif -%}
+
+      {%- if show_cr or show_vat -%}
+        <dl class="pf-footer-business__list">
+          {%- if show_cr -%}
+            <div class="pf-footer-business__item">
+              <dt class="pf-footer-business__label">{{ cr_label | escape }}:</dt>
+              <dd class="pf-footer-business__value pf-tabular-nums" dir="ltr">{{ cr_num | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if show_vat -%}
+            <div class="pf-footer-business__item">
+              <dt class="pf-footer-business__label">{{ vat_label | escape }}:</dt>
+              <dd class="pf-footer-business__value pf-tabular-nums" dir="ltr">{{ vat_num | escape }}</dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      {%- elsif request.design_mode and show_name == false -%}
+        <p class="pf-footer-business__empty">Configure business name, CR number, or VAT number in this block.</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

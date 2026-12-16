@@ -52,11 +52,21 @@
       <div class="footer__content-top page-width">
         {%- if section.blocks.size > 0 -%}
           {%- liquid
-            if section.blocks.size == 9
+            assign pf_grid_block_count = 0
+            assign pf_has_meta_blocks = false
+            for b in section.blocks
+              if b.type == 'pf_social' or b.type == 'pf_business_info'
+                assign pf_has_meta_blocks = true
+              else
+                assign pf_grid_block_count = pf_grid_block_count | plus: 1
+              endif
+            endfor
+
+            if pf_grid_block_count == 9
               assign footer_grid_class = 'grid--3-col-tablet'
-            elsif section.blocks.size > 6
+            elsif pf_grid_block_count > 6
               assign footer_grid_class = 'grid--4-col-desktop'
-            elsif section.blocks.size > 4
+            elsif pf_grid_block_count > 4
               assign footer_grid_class = 'grid--3-col-tablet'
             endif
           -%}
@@ -67,19 +77,22 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- unless block.type == 'pf_social' or block.type == 'pf_business_info' -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if block.type == 'pf_contact' %} footer-block--pf-contact{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
+                {%- if block.settings.heading != blank and block.type != 'pf_contact' -%}
                   <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
                 {%- endif -%}
 
                 {%- case block.type -%}
+                  {%- when 'pf_contact' -%}
+                    {%- render 'pf-footer-contact', block: block -%}
                   {%- when '@app' -%}
                     {% render block %}
                   {%- when 'text' -%}
@@ -155,8 +168,21 @@
                     </div>
                 {%- endcase -%}
               </div>
+              {%- endunless -%}
             {%- endfor -%}
           </div>
+
+          {%- if pf_has_meta_blocks -%}
+            <div class="pf-footer-meta-bar">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'pf_social' -%}
+                  {%- render 'pf-footer-social', block: block -%}
+                {%- elsif block.type == 'pf_business_info' -%}
+                  {%- render 'pf-footer-business', block: block -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
         {%- endif -%}
 
         <div
@@ -419,6 +445,436 @@
             }
           ],
           "default": "center"
+        }
+      ]
+    },
+    {
+      "type": "pf_contact",
+      "name": "PF Contact Us",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_contact",
+          "label": "Enable contact area",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading (blank uses AR/EN default)"
+        },
+        {
+          "type": "text",
+          "id": "intro_text",
+          "label": "Optional introduction text"
+        },
+        {
+          "type": "header",
+          "content": "WhatsApp"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_whatsapp",
+          "label": "Show WhatsApp button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "whatsapp_number",
+          "label": "WhatsApp international number (digits only)",
+          "default": "966500000000",
+          "info": "Development placeholder. Replace with your real business number before launch."
+        },
+        {
+          "type": "text",
+          "id": "whatsapp_label",
+          "label": "WhatsApp button label (blank uses AR/EN default)"
+        },
+        {
+          "type": "text",
+          "id": "whatsapp_message",
+          "label": "WhatsApp default message (blank uses AR/EN default)"
+        },
+        {
+          "type": "header",
+          "content": "Phone"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_phone",
+          "label": "Show Phone button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "phone_number",
+          "label": "Phone number",
+          "default": "+966 50 000 0000",
+          "info": "Development placeholder. Replace before launch."
+        },
+        {
+          "type": "text",
+          "id": "phone_label",
+          "label": "Phone button label (blank uses AR/EN default)"
+        },
+        {
+          "type": "header",
+          "content": "Email"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_email",
+          "label": "Show Email button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "email_address",
+          "label": "Email address",
+          "default": "support@example.com",
+          "info": "Development placeholder. Replace before launch."
+        },
+        {
+          "type": "text",
+          "id": "email_label",
+          "label": "Email button label (blank uses AR/EN default)"
+        },
+        {
+          "type": "header",
+          "content": "Layout & Styling"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Button layout",
+          "options": [
+            { "value": "stacked", "label": "Stacked" },
+            { "value": "inline", "label": "Inline wrap" }
+          ],
+          "default": "stacked"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "outline", "label": "Outline" },
+            { "value": "solid", "label": "Solid" },
+            { "value": "subtle", "label": "Subtle" }
+          ],
+          "default": "outline"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color",
+          "label": "Button background color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "Button text color",
+          "default": "#111827"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon color",
+          "default": "#15803D"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "item_spacing",
+          "min": 6,
+          "max": 20,
+          "step": 2,
+          "unit": "px",
+          "label": "Spacing between buttons",
+          "default": 10
+        }
+      ]
+    },
+    {
+      "type": "pf_social",
+      "name": "PF Social Media",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_social",
+          "label": "Enable social media area",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading (blank uses AR/EN default)"
+        },
+        {
+          "type": "header",
+          "content": "Platform Links"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_instagram",
+          "label": "Show Instagram",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram URL (https://...)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_facebook",
+          "label": "Show Facebook",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "facebook_url",
+          "label": "Facebook URL (https://...)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_twitter",
+          "label": "Show X (Twitter)",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "twitter_url",
+          "label": "X (Twitter) URL (https://...)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_tiktok",
+          "label": "Show TikTok",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "tiktok_url",
+          "label": "TikTok URL (https://...)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_snapchat",
+          "label": "Show Snapchat",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "snapchat_url",
+          "label": "Snapchat URL (https://...)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_youtube",
+          "label": "Show YouTube",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "youtube_url",
+          "label": "YouTube URL (https://...)"
+        },
+        {
+          "type": "header",
+          "content": "Appearance"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "min": 16,
+          "max": 28,
+          "step": 2,
+          "unit": "px",
+          "label": "Icon size",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon color",
+          "default": "#111827"
+        },
+        {
+          "type": "color",
+          "id": "hover_color",
+          "label": "Hover color",
+          "default": "#15803D"
+        },
+        {
+          "type": "select",
+          "id": "bg_style",
+          "label": "Background style",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "subtle_circle", "label": "Subtle circle" },
+            { "value": "outlined_circle", "label": "Outlined circle" }
+          ],
+          "default": "outlined_circle"
+        },
+        {
+          "type": "range",
+          "id": "icon_spacing",
+          "min": 8,
+          "max": 24,
+          "step": 2,
+          "unit": "px",
+          "label": "Icon spacing",
+          "default": 10
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "start", "label": "Start (RTL right / LTR left)" },
+            { "value": "center", "label": "Center" },
+            { "value": "end", "label": "End (RTL left / LTR right)" }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open links in a new tab",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "pf_business_info",
+      "name": "PF Business Info",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Development placeholder values are provided below. Replace with official Commercial Registration and VAT numbers before production launch."
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_business_info",
+          "label": "Enable business information",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_business_name",
+          "label": "Show business name",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "business_name",
+          "label": "Business name",
+          "default": "POWER FUEL"
+        },
+        {
+          "type": "text",
+          "id": "intro_text",
+          "label": "Optional introduction text"
+        },
+        {
+          "type": "header",
+          "content": "Registration & VAT"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_cr",
+          "label": "Show Commercial Registration",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "cr_label",
+          "label": "CR label (blank uses AR/EN default)"
+        },
+        {
+          "type": "text",
+          "id": "cr_number",
+          "label": "Commercial Registration number",
+          "default": "1010000000",
+          "info": "Development placeholder only. Replace before launch."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vat",
+          "label": "Show VAT Number",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "vat_label",
+          "label": "VAT label (blank uses AR/EN default)"
+        },
+        {
+          "type": "text",
+          "id": "vat_number",
+          "label": "VAT number",
+          "default": "300000000000003",
+          "info": "Development placeholder only. Replace before launch."
+        },
+        {
+          "type": "header",
+          "content": "Appearance"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#111827"
+        },
+        {
+          "type": "color",
+          "id": "label_color",
+          "label": "Label color",
+          "default": "#4B5563"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 12,
+          "max": 16,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 13
+        },
+        {
+          "type": "range",
+          "id": "vertical_spacing",
+          "min": 8,
+          "max": 32,
+          "step": 4,
+          "unit": "px",
+          "label": "Vertical spacing",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "start", "label": "Start (RTL right / LTR left)" },
+            { "value": "center", "label": "Center" },
+            { "value": "end", "label": "End (RTL left / LTR right)" }
+          ],
+          "default": "start"
         }
       ]
     }

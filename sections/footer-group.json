@@ -58,12 +58,86 @@
             "heading": "Customer Support",
             "menu": "footer"
           }
+        },
+        "pf_contact": {
+          "type": "pf_contact",
+          "settings": {
+            "enable_contact": true,
+            "heading": "",
+            "intro_text": "",
+            "show_whatsapp": true,
+            "whatsapp_number": "966500000000",
+            "whatsapp_label": "",
+            "whatsapp_message": "",
+            "show_phone": true,
+            "phone_number": "+966 50 000 0000",
+            "phone_label": "",
+            "show_email": true,
+            "email_address": "support@example.com",
+            "email_label": "",
+            "layout": "stacked",
+            "button_style": "outline",
+            "btn_bg_color": "#FFFFFF",
+            "btn_text_color": "#111827",
+            "icon_color": "#15803D",
+            "border_radius": 8,
+            "item_spacing": 10
+          }
+        },
+        "pf_social": {
+          "type": "pf_social",
+          "settings": {
+            "enable_social": true,
+            "heading": "",
+            "show_instagram": true,
+            "instagram_url": "",
+            "show_facebook": true,
+            "facebook_url": "",
+            "show_twitter": true,
+            "twitter_url": "",
+            "show_tiktok": true,
+            "tiktok_url": "",
+            "show_snapchat": true,
+            "snapchat_url": "",
+            "show_youtube": true,
+            "youtube_url": "",
+            "icon_size": 20,
+            "icon_color": "#111827",
+            "hover_color": "#15803D",
+            "bg_style": "outlined_circle",
+            "icon_spacing": 10,
+            "alignment": "start",
+            "open_new_tab": true
+          }
+        },
+        "pf_business_info": {
+          "type": "pf_business_info",
+          "settings": {
+            "enable_business_info": true,
+            "show_business_name": true,
+            "business_name": "POWER FUEL",
+            "intro_text": "",
+            "show_cr": true,
+            "cr_label": "",
+            "cr_number": "1010000000",
+            "show_vat": true,
+            "vat_label": "",
+            "vat_number": "300000000000003",
+            "text_color": "#111827",
+            "label_color": "#4B5563",
+            "font_size": 13,
+            "vertical_spacing": 16,
+            "alignment": "start"
+          }
         }
       },
       "block_order": [
         "pf_brand",
         "pf_shop",
-        "pf_support"
+        "pf_support",
+        "pf_contact",
+        "pf_social",
+        "pf_business_info"
       ],
       "settings": {
         "color_scheme": "scheme-2",

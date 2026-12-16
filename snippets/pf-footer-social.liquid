@@ -1,0 +1,187 @@
+{%- doc -%}
+  Renders the merchant-configurable POWER FUEL footer Social Media area
+  with strict http/https URL validation and accessible labels.
+
+  @param {object} block - The `pf_social` footer block.
+{%- enddoc -%}
+
+{%- if block.settings.enable_social -%}
+  {%- liquid
+    assign is_ar = false
+    assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+    if locale_prefix == 'ar'
+      assign is_ar = true
+    endif
+
+    assign social_heading = block.settings.heading
+    if social_heading == blank
+      if is_ar
+        assign social_heading = 'تابعنا'
+      else
+        assign social_heading = 'Follow Us'
+      endif
+    endif
+
+    assign ig_url = block.settings.instagram_url | strip
+    assign fb_url = block.settings.facebook_url | strip
+    assign tw_url = block.settings.twitter_url | strip
+    assign tt_url = block.settings.tiktok_url | strip
+    assign sc_url = block.settings.snapchat_url | strip
+    assign yt_url = block.settings.youtube_url | strip
+
+    assign ig_valid = false
+    if block.settings.show_instagram and ig_url != blank
+      assign ig_p = ig_url | downcase | slice: 0, 8
+      assign ig_p7 = ig_url | downcase | slice: 0, 7
+      if ig_p == 'https://' or ig_p7 == 'http://'
+        assign ig_valid = true
+      endif
+    endif
+
+    assign fb_valid = false
+    if block.settings.show_facebook and fb_url != blank
+      assign fb_p = fb_url | downcase | slice: 0, 8
+      assign fb_p7 = fb_url | downcase | slice: 0, 7
+      if fb_p == 'https://' or fb_p7 == 'http://'
+        assign fb_valid = true
+      endif
+    endif
+
+    assign tw_valid = false
+    if block.settings.show_twitter and tw_url != blank
+      assign tw_p = tw_url | downcase | slice: 0, 8
+      assign tw_p7 = tw_url | downcase | slice: 0, 7
+      if tw_p == 'https://' or tw_p7 == 'http://'
+        assign tw_valid = true
+      endif
+    endif
+
+    assign tt_valid = false
+    if block.settings.show_tiktok and tt_url != blank
+      assign tt_p = tt_url | downcase | slice: 0, 8
+      assign tt_p7 = tt_url | downcase | slice: 0, 7
+      if tt_p == 'https://' or tt_p7 == 'http://'
+        assign tt_valid = true
+      endif
+    endif
+
+    assign sc_valid = false
+    if block.settings.show_snapchat and sc_url != blank
+      assign sc_p = sc_url | downcase | slice: 0, 8
+      assign sc_p7 = sc_url | downcase | slice: 0, 7
+      if sc_p == 'https://' or sc_p7 == 'http://'
+        assign sc_valid = true
+      endif
+    endif
+
+    assign yt_valid = false
+    if block.settings.show_youtube and yt_url != blank
+      assign yt_p = yt_url | downcase | slice: 0, 8
+      assign yt_p7 = yt_url | downcase | slice: 0, 7
+      if yt_p == 'https://' or yt_p7 == 'http://'
+        assign yt_valid = true
+      endif
+    endif
+
+    assign has_any_social = false
+    if ig_valid or fb_valid or tw_valid or tt_valid or sc_valid or yt_valid
+      assign has_any_social = true
+    endif
+
+    assign social_style = '--pf-soc-size: ' | append: block.settings.icon_size | append: 'px;'
+    assign social_style = social_style | append: ' --pf-soc-color: ' | append: block.settings.icon_color | append: ';'
+    assign social_style = social_style | append: ' --pf-soc-hover: ' | append: block.settings.hover_color | append: ';'
+    assign social_style = social_style | append: ' --pf-soc-gap: ' | append: block.settings.icon_spacing | append: 'px;'
+  -%}
+
+  {%- if has_any_social or request.design_mode -%}
+    <div
+      class="pf-footer-social pf-footer-social--{{ block.settings.bg_style }} pf-footer-social--align-{{ block.settings.alignment }}"
+      style="{{ social_style }}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if social_heading != blank -%}
+        <h2 class="footer-block__heading pf-footer-social__heading">{{ social_heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if has_any_social -%}
+        <ul class="pf-footer-social__list" role="list">
+          {%- if ig_valid -%}
+            <li>
+              <a
+                href="{{ ig_url }}"
+                class="pf-footer-social__link"
+                aria-label="Instagram"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'instagram', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if fb_valid -%}
+            <li>
+              <a
+                href="{{ fb_url }}"
+                class="pf-footer-social__link"
+                aria-label="Facebook"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'facebook', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if tw_valid -%}
+            <li>
+              <a
+                href="{{ tw_url }}"
+                class="pf-footer-social__link"
+                aria-label="X (Twitter)"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'twitter', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if tt_valid -%}
+            <li>
+              <a
+                href="{{ tt_url }}"
+                class="pf-footer-social__link"
+                aria-label="TikTok"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'tiktok', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if sc_valid -%}
+            <li>
+              <a
+                href="{{ sc_url }}"
+                class="pf-footer-social__link"
+                aria-label="Snapchat"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'snapchat', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if yt_valid -%}
+            <li>
+              <a
+                href="{{ yt_url }}"
+                class="pf-footer-social__link"
+                aria-label="YouTube"
+                {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {%- render 'pf-icon', name: 'youtube', size: 'md' -%}
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      {%- elsif request.design_mode -%}
+        <p class="pf-footer-social__empty">Add official social media URLs (https://...) to display icons.</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

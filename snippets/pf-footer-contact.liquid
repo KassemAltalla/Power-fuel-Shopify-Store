@@ -1,0 +1,161 @@
+{%- doc -%}
+  Renders the merchant-configurable POWER FUEL footer Contact Us block
+  (WhatsApp, Phone, Email) with strict value validation and locale-aware defaults.
+
+  @param {object} block - The `pf_contact` footer block.
+{%- enddoc -%}
+
+{%- if block.settings.enable_contact -%}
+  {%- liquid
+    assign is_ar = false
+    assign locale_prefix = request.locale.iso_code | downcase | slice: 0, 2
+    if locale_prefix == 'ar'
+      assign is_ar = true
+    endif
+
+    assign contact_heading = block.settings.heading
+    if contact_heading == blank
+      if is_ar
+        assign contact_heading = 'تواصل معنا'
+      else
+        assign contact_heading = 'Contact Us'
+      endif
+    endif
+
+    assign wa_raw = block.settings.whatsapp_number | strip
+    assign wa_clean = wa_raw | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+    assign wa_valid = false
+    if block.settings.show_whatsapp and wa_clean.size >= 7
+      assign wa_digits_check = wa_clean | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+      if wa_digits_check == blank
+        assign wa_valid = true
+      endif
+    endif
+
+    assign wa_label = block.settings.whatsapp_label
+    if wa_label == blank
+      if is_ar
+        assign wa_label = 'تواصل عبر واتساب'
+      else
+        assign wa_label = 'Chat on WhatsApp'
+      endif
+    endif
+
+    assign wa_msg = block.settings.whatsapp_message
+    if wa_msg == blank
+      if is_ar
+        assign wa_msg = 'مرحباً، أود الاستفسار عن أحد منتجات POWER FUEL.'
+      else
+        assign wa_msg = 'Hello, I have a question about a POWER FUEL product.'
+      endif
+    endif
+    assign wa_encoded = wa_msg | url_encode
+    assign wa_href = 'https://wa.me/' | append: wa_clean | append: '?text=' | append: wa_encoded
+
+    assign phone_raw = block.settings.phone_number | strip
+    assign phone_clean = phone_raw | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+    assign phone_valid = false
+    if block.settings.show_phone and phone_clean.size >= 7
+      assign phone_check = phone_clean | remove: '+' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+      if phone_check == blank
+        assign phone_valid = true
+      endif
+    endif
+
+    assign phone_label = block.settings.phone_label
+    if phone_label == blank
+      if is_ar
+        assign phone_label = 'اتصل بنا'
+      else
+        assign phone_label = 'Call Us'
+      endif
+    endif
+
+    assign email_clean = block.settings.email_address | strip
+    assign email_valid = false
+    if block.settings.show_email and email_clean contains '@' and email_clean contains '.'
+      unless email_clean contains ' '
+        assign email_valid = true
+      endunless
+    endif
+
+    assign email_label = block.settings.email_label
+    if email_label == blank
+      if is_ar
+        assign email_label = 'راسلنا عبر البريد'
+      else
+        assign email_label = 'Email Us'
+      endif
+    endif
+
+    assign has_any_contact = false
+    if wa_valid or phone_valid or email_valid
+      assign has_any_contact = true
+    endif
+
+    assign contact_style = '--pf-fc-btn-bg: ' | append: block.settings.btn_bg_color | append: ';'
+    assign contact_style = contact_style | append: ' --pf-fc-btn-text: ' | append: block.settings.btn_text_color | append: ';'
+    assign contact_style = contact_style | append: ' --pf-fc-icon: ' | append: block.settings.icon_color | append: ';'
+    assign contact_style = contact_style | append: ' --pf-fc-radius: ' | append: block.settings.border_radius | append: 'px;'
+    assign contact_style = contact_style | append: ' --pf-fc-gap: ' | append: block.settings.item_spacing | append: 'px;'
+  -%}
+
+  {%- if has_any_contact or request.design_mode -%}
+    <div
+      class="pf-footer-contact pf-footer-contact--{{ block.settings.layout }} pf-footer-contact--{{ block.settings.button_style }}"
+      style="{{ contact_style }}"
+    >
+      {%- if contact_heading != blank -%}
+        <h2 class="footer-block__heading inline-richtext">{{ contact_heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if block.settings.intro_text != blank -%}
+        <p class="pf-footer-contact__intro">{{ block.settings.intro_text | escape }}</p>
+      {%- endif -%}
+
+      {%- if has_any_contact -%}
+        <div class="pf-footer-contact__actions">
+          {%- if wa_valid -%}
+            <a
+              href="{{ wa_href }}"
+              class="pf-footer-contact__btn pf-footer-contact__btn--whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="pf-footer-contact__icon">
+                {%- render 'pf-icon', name: 'whatsapp', size: 'sm' -%}
+              </span>
+              <span class="pf-footer-contact__label">{{ wa_label | escape }}</span>
+            </a>
+          {%- endif -%}
+
+          {%- if phone_valid -%}
+            <a
+              href="tel:{{ phone_clean }}"
+              class="pf-footer-contact__btn pf-footer-contact__btn--phone"
+            >
+              <span class="pf-footer-contact__icon">
+                {%- render 'pf-icon', name: 'phone', size: 'sm' -%}
+              </span>
+              <span class="pf-footer-contact__label">{{ phone_label | escape }}</span>
+            </a>
+          {%- endif -%}
+
+          {%- if email_valid -%}
+            <a
+              href="mailto:{{ email_clean }}"
+              class="pf-footer-contact__btn pf-footer-contact__btn--email"
+            >
+              <span class="pf-footer-contact__icon">
+                {%- render 'pf-icon', name: 'mail', size: 'sm' -%}
+              </span>
+              <span class="pf-footer-contact__label">{{ email_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- elsif request.design_mode -%}
+        <p class="pf-footer-contact__empty">Configure WhatsApp, Phone, or Email in this block.</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
